@@ -53,7 +53,7 @@ Through building this project, I practiced:
 ---
 
 ## 🌐 Demo Preview
-🔗 *Live Demo:* (https://mehdi-dev-sudo.github.io//)
+🔗 *Live Demo:* (https://mehdi-dev-sudo.github.io/todo-app-Learning/)
 
 ---
 
