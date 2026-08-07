@@ -7,18 +7,20 @@ const TaskApp = {
   tasks: [],
   currentFilter: 'all',
   searchQuery: '',
+  lastAddedId: null,
 
   /**
    * Initialize the application
    */
   init() {
+    Toast.init();
+    ConfirmDialog.init();
     this.loadTasks();
     this.loadTheme();
+    this.debouncedRender = this.debounce(() => this.render(), 120);
     this.attachEventListeners();
     this.render();
     DragDropManager.init();
-
-    console.log('TaskMaster initialized successfully! 🚀');
   },
 
   /**
@@ -29,11 +31,17 @@ const TaskApp = {
   },
 
   /**
-   * Load theme preference
+   * Load theme preference (falls back to system preference)
    */
   loadTheme() {
-    const theme = StorageManager.getTheme();
+    const stored = StorageManager.getTheme();
+    const prefersDark = window.matchMedia
+      ? window.matchMedia('(prefers-color-scheme: dark)').matches
+      : false;
+    const theme = stored || (prefersDark ? 'dark' : 'light');
+
     document.documentElement.setAttribute('data-theme', theme);
+    this.syncThemeUI(theme);
   },
 
   /**
@@ -51,16 +59,16 @@ const TaskApp = {
       this.toggleTheme();
     });
 
-    // Search input
+    // Search input (debounced render)
     document.getElementById('searchInput').addEventListener('input', e => {
       this.searchQuery = e.target.value.toLowerCase();
-      this.render();
+      this.debouncedRender();
     });
 
     // Filter buttons
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', e => {
-        this.setFilter(e.target.dataset.filter);
+        this.setFilter(e.currentTarget.dataset.filter);
       });
     });
 
@@ -70,8 +78,14 @@ const TaskApp = {
     });
 
     // Task list delegation
-    document.getElementById('tasksList').addEventListener('click', e => {
+    const tasksList = document.getElementById('tasksList');
+    tasksList.addEventListener('click', e => {
       this.handleTaskClick(e);
+    });
+
+    // Keyboard reordering (Alt/Control + Arrow keys)
+    tasksList.addEventListener('keydown', e => {
+      this.handleTaskKeydown(e);
     });
   },
 
@@ -83,7 +97,10 @@ const TaskApp = {
     const priority = document.getElementById('taskPriority');
     const text = input.value.trim();
 
-    if (!text) return;
+    if (!text) {
+      input.focus();
+      return;
+    }
 
     const task = {
       id: Date.now(),
@@ -94,8 +111,10 @@ const TaskApp = {
     };
 
     this.tasks.unshift(task);
+    this.lastAddedId = task.id;
     this.saveTasks();
     this.render();
+    this.lastAddedId = null;
 
     // Reset form
     input.value = '';
@@ -114,6 +133,12 @@ const TaskApp = {
       task.completed = !task.completed;
       this.saveTasks();
       this.render();
+
+      // Restore focus for keyboard users after the re-render
+      const checkbox = document.querySelector(
+        `.task-item[data-id="${id}"] .task-checkbox-input`
+      );
+      checkbox?.focus();
     }
   },
 
@@ -128,51 +153,132 @@ const TaskApp = {
   },
 
   /**
-   * Edit task
+   * Start inline editing for a task
    */
-  editTask(id) {
+  startEdit(id) {
+    const item = document.querySelector(`.task-item[data-id="${id}"]`);
     const task = this.tasks.find(t => t.id === id);
-    if (!task) return;
+    if (!item || !task) return;
 
-    const newText = prompt('Edit task:', task.text);
-    if (newText && newText.trim()) {
-      task.text = newText.trim();
-      this.saveTasks();
-      this.render();
-      this.showNotification('Task updated! ✏️');
-    }
+    const content = item.querySelector('.task-content');
+    const wrapper = document.createElement('div');
+    wrapper.className = 'task-edit';
+    wrapper.innerHTML = `
+      <input type="text" class="task-edit-input" value="${this.escapeHtml(
+        task.text
+      )}" aria-label="Edit task" maxlength="280">
+      <button type="button" class="btn-icon-action btn-save-edit" aria-label="Save changes">✓</button>
+      <button type="button" class="btn-icon-action btn-cancel-edit" aria-label="Cancel editing">✕</button>
+    `;
+
+    content.replaceChildren(wrapper);
+    item.classList.add('editing');
+
+    const input = wrapper.querySelector('.task-edit-input');
+    input.focus();
+    input.select();
+
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        this.commitEdit(id);
+      } else if (e.key === 'Escape') {
+        this.render();
+      }
+    });
   },
 
   /**
-   * Reorder tasks (for drag & drop)
+   * Commit the inline edit for a task
    */
-  reorderTasks(fromIndex, toIndex) {
-    const filteredTasks = this.getFilteredTasks();
+  commitEdit(id) {
+    const item = document.querySelector(`.task-item[data-id="${id}"]`);
+    const input = item ? item.querySelector('.task-edit-input') : null;
+    const task = this.tasks.find(t => t.id === id);
+    if (!item || !input || !task) return;
+
+    const text = input.value.trim();
+    if (!text) {
+      input.focus();
+      this.showNotification('Task cannot be empty', 'error');
+      return;
+    }
+
+    task.text = text;
+    this.saveTasks();
+    this.render();
+    this.showNotification('Task updated! ✏️');
+  },
+
+  /**
+   * Reorder tasks by id (used by drag & drop)
+   */
+  reorderTasks(movedId, dropId) {
+    if (movedId === dropId) return;
+
+    const filtered = this.getFilteredTasks();
+    const fromIndex = filtered.findIndex(t => t.id === movedId);
+    const toIndex = filtered.findIndex(t => t.id === dropId);
+    if (fromIndex === -1 || toIndex === -1) return;
+
     const [movedTask] = this.tasks.splice(
-      this.tasks.indexOf(filteredTasks[fromIndex]),
+      this.tasks.indexOf(filtered[fromIndex]),
       1
     );
-    this.tasks.splice(this.tasks.indexOf(filteredTasks[toIndex]), 0, movedTask);
+    this.tasks.splice(this.tasks.indexOf(filtered[toIndex]), 0, movedTask);
 
     this.saveTasks();
     this.render();
+    this.showNotification('Task reordered', 'info');
   },
 
   /**
-   * Clear completed tasks
+   * Move a task by one position via keyboard
+   */
+  moveTask(item, direction) {
+    const filtered = this.getFilteredTasks();
+    const index = filtered.findIndex(t => t.id === parseInt(item.dataset.id, 10));
+    const targetIndex = index + direction;
+    if (index === -1 || targetIndex < 0 || targetIndex >= filtered.length) return;
+
+    const [movedTask] = this.tasks.splice(
+      this.tasks.indexOf(filtered[index]),
+      1
+    );
+    this.tasks.splice(this.tasks.indexOf(filtered[targetIndex]), 0, movedTask);
+
+    this.saveTasks();
+    this.render();
+
+    // Restore focus to the moved task
+    const movedItem = document.querySelector(
+      `.task-item[data-id="${movedTask.id}"]`
+    );
+    if (movedItem) movedItem.focus();
+
+    this.showNotification('Task reordered', 'info');
+  },
+
+  /**
+   * Clear completed tasks (with confirmation dialog)
    */
   clearCompleted() {
     const completedCount = this.tasks.filter(t => t.completed).length;
     if (completedCount === 0) {
-      this.showNotification('No completed tasks to clear!');
+      this.showNotification('No completed tasks to clear!', 'info');
       return;
     }
 
-    if (confirm(`Delete ${completedCount} completed task(s)?`)) {
-      this.tasks = StorageManager.clearCompleted();
-      this.render();
-      this.showNotification(`${completedCount} task(s) cleared! 🧹`);
-    }
+    ConfirmDialog.open({
+      title: 'Clear completed tasks?',
+      message: `This will permanently delete ${completedCount} completed task(s). This action cannot be undone.`,
+      confirmLabel: 'Clear',
+      onConfirm: () => {
+        this.tasks = StorageManager.clearCompleted();
+        this.render();
+        this.showNotification(`${completedCount} task(s) cleared! 🧹`);
+      },
+    });
   },
 
   /**
@@ -181,9 +287,10 @@ const TaskApp = {
   setFilter(filter) {
     this.currentFilter = filter;
 
-    // Update active button
     document.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.filter === filter);
+      const active = btn.dataset.filter === filter;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
     });
 
     this.render();
@@ -195,14 +302,12 @@ const TaskApp = {
   getFilteredTasks() {
     let filtered = this.tasks;
 
-    // Apply status filter
     if (this.currentFilter === 'active') {
       filtered = filtered.filter(t => !t.completed);
     } else if (this.currentFilter === 'completed') {
       filtered = filtered.filter(t => t.completed);
     }
 
-    // Apply search filter
     if (this.searchQuery) {
       filtered = filtered.filter(t =>
         t.text.toLowerCase().includes(this.searchQuery)
@@ -231,14 +336,36 @@ const TaskApp = {
     const taskItem = e.target.closest('.task-item');
     if (!taskItem) return;
 
-    const taskId = parseInt(taskItem.dataset.id);
+    const taskId = parseInt(taskItem.dataset.id, 10);
 
-    if (e.target.classList.contains('task-checkbox')) {
+    if (e.target.closest('.task-checkbox-input')) {
       this.toggleTask(taskId);
     } else if (e.target.closest('.btn-delete')) {
       this.deleteTask(taskId);
     } else if (e.target.closest('.btn-edit')) {
-      this.editTask(taskId);
+      this.startEdit(taskId);
+    } else if (e.target.closest('.btn-save-edit')) {
+      this.commitEdit(taskId);
+    } else if (e.target.closest('.btn-cancel-edit')) {
+      this.render();
+    }
+  },
+
+  /**
+   * Handle keyboard navigation on the task list
+   */
+  handleTaskKeydown(e) {
+    // Skip while editing inline
+    if (e.target.classList.contains('task-edit-input')) return;
+
+    const item = e.target.closest('.task-item');
+    if (!item) return;
+
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      if (e.altKey || e.ctrlKey) {
+        e.preventDefault();
+        this.moveTask(item, e.key === 'ArrowUp' ? -1 : 1);
+      }
     }
   },
 
@@ -253,22 +380,53 @@ const TaskApp = {
    * Toggle theme
    */
   toggleTheme() {
-    const currentTheme = document.documentElement.getAttribute('data-theme');
+    const currentTheme =
+      document.documentElement.getAttribute('data-theme') === 'dark'
+        ? 'dark'
+        : 'light';
     const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
 
     document.documentElement.setAttribute('data-theme', newTheme);
     StorageManager.saveTheme(newTheme);
+    this.syncThemeUI(newTheme);
 
     // Update chart colors
     ChartManager.refreshChart();
   },
 
   /**
-   * Show notification (simple toast)
+   * Sync theme toggle button and meta tag with the active theme
    */
-  showNotification(message) {
-    // You can implement a toast notification here
-    console.log(message);
+  syncThemeUI(theme) {
+    const isDark = theme === 'dark';
+    const button = document.getElementById('themeToggle');
+
+    button.setAttribute('aria-pressed', String(isDark));
+    button.setAttribute(
+      'aria-label',
+      isDark ? 'Switch to light mode' : 'Switch to dark mode'
+    );
+
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', isDark ? '#0f172a' : '#6366f1');
+  },
+
+  /**
+   * Show notification toast
+   */
+  showNotification(message, type = 'success') {
+    Toast.show(message, type);
+  },
+
+  /**
+   * Debounce a function call
+   */
+  debounce(fn, delay) {
+    let timer;
+    return (...args) => {
+      clearTimeout(timer);
+      timer = setTimeout(() => fn.apply(this, args), delay);
+    };
   },
 
   /**
@@ -293,7 +451,24 @@ const TaskApp = {
       'progressPercent'
     ).textContent = `${stats.progress}%`;
 
+    this.updateFilterCounts(stats);
     ChartManager.updateChart(stats);
+  },
+
+  /**
+   * Update the count shown on each filter button
+   */
+  updateFilterCounts(stats) {
+    const counts = {
+      all: stats.total,
+      active: stats.active,
+      completed: stats.completed,
+    };
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      const count = btn.querySelector('.filter-count');
+      if (count) count.textContent = counts[btn.dataset.filter] ?? 0;
+    });
   },
 
   /**
@@ -309,47 +484,77 @@ const TaskApp = {
     }
 
     tasksList.innerHTML = filteredTasks
-      .map(
-        task => `
-            <div class="task-item ${task.completed ? 'completed' : ''}"
-                 data-id="${task.id}"
-                 data-priority="${task.priority}"
-                 draggable="true">
-                <div class="task-checkbox"></div>
-                <div class="task-content">
-                    <div class="task-text">${this.escapeHtml(task.text)}</div>
-                    <div class="task-meta">
-                        <span class="task-priority-badge ${task.priority}">${
-          task.priority
-        }</span>
-                        <span class="task-date">${this.formatDate(
-                          task.createdAt
-                        )}</span>
-                    </div>
-                </div>
-                <div class="task-actions">
-                    <button class="btn-icon-action btn-edit" title="Edit">✏️</button>
-                    <button class="btn-icon-action btn-delete" title="Delete">🗑️</button>
-                </div>
-            </div>
-        `
-      )
+      .map(task => this.buildTaskItem(task))
       .join('');
 
     DragDropManager.makeTasksDraggable();
   },
 
   /**
-   * Render empty state
+   * Build a single task item's markup
+   */
+  buildTaskItem(task) {
+    const isNew = task.id === this.lastAddedId;
+    return `
+      <div class="task-item ${task.completed ? 'completed' : ''}${
+        isNew ? ' task-item-enter' : ''
+      }"
+           data-id="${task.id}"
+           data-priority="${task.priority}"
+           tabindex="0"
+           aria-label="Task: ${this.escapeHtml(
+             task.text
+           )}. Press Alt with arrow keys to reorder.">
+        <span class="drag-handle" title="Drag to reorder" aria-hidden="true"></span>
+        <label class="task-checkbox">
+          <input type="checkbox" class="task-checkbox-input" aria-label="Mark as complete"${
+            task.completed ? ' checked' : ''
+          }>
+          <span class="task-checkbox-box" aria-hidden="true"></span>
+        </label>
+        <div class="task-content">
+          <span class="task-text">${this.escapeHtml(task.text)}</span>
+          <div class="task-meta">
+            <span class="task-priority-badge ${task.priority}">${this.priorityLabel(
+      task.priority
+    )}</span>
+            <span class="task-date">${this.formatDate(task.createdAt)}</span>
+          </div>
+        </div>
+        <div class="task-actions">
+          <button type="button" class="btn-icon-action btn-edit" aria-label="Edit task">✏️</button>
+          <button type="button" class="btn-icon-action btn-delete" aria-label="Delete task">🗑️</button>
+        </div>
+      </div>
+    `;
+  },
+
+  /**
+   * Render empty state with context-aware messaging
    */
   renderEmptyState() {
     const emptyState = document.getElementById('emptyState');
     const filteredTasks = this.getFilteredTasks();
 
-    if (filteredTasks.length === 0) {
-      emptyState.classList.remove('hidden');
-    } else {
+    if (filteredTasks.length > 0) {
       emptyState.classList.add('hidden');
+      return;
+    }
+
+    emptyState.classList.remove('hidden');
+
+    const icon = emptyState.querySelector('.empty-icon');
+    const title = document.getElementById('emptyTitle');
+    const message = document.getElementById('emptyMessage');
+
+    if (this.tasks.length === 0) {
+      icon.textContent = '📝';
+      title.textContent = 'No tasks yet';
+      message.textContent = 'Add your first task to get started';
+    } else {
+      icon.textContent = '🔍';
+      title.textContent = 'No matching tasks';
+      message.textContent = 'Try changing your search or filter.';
     }
   },
 
@@ -360,6 +565,19 @@ const TaskApp = {
     const div = document.createElement('div');
     div.textContent = text;
     return div.innerHTML;
+  },
+
+  /**
+   * Human-readable priority label
+   */
+  priorityLabel(priority) {
+    return (
+      {
+        low: 'Low',
+        medium: 'Medium',
+        high: 'High',
+      }[priority] || priority
+    );
   },
 
   /**

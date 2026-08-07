@@ -14,7 +14,8 @@ const StorageManager = {
   getTasks() {
     try {
       const tasks = localStorage.getItem(this.STORAGE_KEY);
-      return tasks ? JSON.parse(tasks) : [];
+      const parsed = tasks ? JSON.parse(tasks) : [];
+      return Array.isArray(parsed) ? parsed : [];
     } catch (error) {
       console.error('Error loading tasks:', error);
       return [];
@@ -35,10 +36,10 @@ const StorageManager = {
 
   /**
    * Get theme preference
-   * @returns {string} 'light' or 'dark'
+   * @returns {string|null} 'light', 'dark' or null when unset
    */
   getTheme() {
-    return localStorage.getItem(this.THEME_KEY) || 'light';
+    return localStorage.getItem(this.THEME_KEY);
   },
 
   /**

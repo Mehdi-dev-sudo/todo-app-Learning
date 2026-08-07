@@ -1,82 +1,69 @@
 /**
  * Drag & Drop Manager - Pure Vanilla JS Implementation
+ * Drag is initiated from a dedicated handle; reordering is id-based
+ * so it stays correct even when a filter is active.
  */
 
 const DragDropManager = {
   draggedElement: null,
-  draggedIndex: null,
-
-  /**
-   * Initialize drag and drop for all task items
-   */
-  init() {
-    this.attachEventListeners();
-  },
+  draggedId: null,
 
   /**
    * Attach event listeners to task list
    */
-  attachEventListeners() {
+  init() {
     const tasksList = document.getElementById('tasksList');
     if (!tasksList) return;
 
     // Event delegation for better performance
-    tasksList.addEventListener('dragstart', this.handleDragStart.bind(this));
-    tasksList.addEventListener('dragend', this.handleDragEnd.bind(this));
-    tasksList.addEventListener('dragover', this.handleDragOver.bind(this));
-    tasksList.addEventListener('drop', this.handleDrop.bind(this));
-    tasksList.addEventListener('dragenter', this.handleDragEnter.bind(this));
-    tasksList.addEventListener('dragleave', this.handleDragLeave.bind(this));
+    tasksList.addEventListener('dragstart', e => this.handleDragStart(e));
+    tasksList.addEventListener('dragend', e => this.handleDragEnd(e));
+    tasksList.addEventListener('dragover', e => this.handleDragOver(e));
+    tasksList.addEventListener('drop', e => this.handleDrop(e));
+    tasksList.addEventListener('dragenter', e => this.handleDragEnter(e));
+    tasksList.addEventListener('dragleave', e => this.handleDragLeave(e));
   },
 
   /**
-   * Handle drag start
+   * Handle drag start (only from the drag handle)
    */
   handleDragStart(e) {
-    const taskItem = e.target.closest('.task-item');
+    const handle = e.target.closest('.drag-handle');
+    if (!handle) return;
+
+    const taskItem = handle.closest('.task-item');
     if (!taskItem) return;
 
     this.draggedElement = taskItem;
-    this.draggedIndex = Array.from(taskItem.parentNode.children).indexOf(
-      taskItem
-    );
+    this.draggedId = parseInt(taskItem.dataset.id, 10);
 
     taskItem.classList.add('dragging');
     e.dataTransfer.effectAllowed = 'move';
-    e.dataTransfer.setData('text/html', taskItem.innerHTML);
+    e.dataTransfer.setData('text/plain', String(this.draggedId));
   },
 
   /**
-   * Handle drag end
+   * Handle drag end - clean up visual state
    */
-  handleDragEnd(e) {
-    const taskItem = e.target.closest('.task-item');
-    if (!taskItem) return;
-
-    taskItem.classList.remove('dragging');
-
-    // Remove all drag-over classes
+  handleDragEnd() {
     document.querySelectorAll('.task-item').forEach(item => {
-      item.classList.remove('drag-over');
+      item.classList.remove('dragging', 'drag-over');
     });
 
     this.draggedElement = null;
-    this.draggedIndex = null;
+    this.draggedId = null;
   },
 
   /**
-   * Handle drag over
+   * Handle drag over - allow dropping
    */
   handleDragOver(e) {
-    if (e.preventDefault) {
-      e.preventDefault();
-    }
+    e.preventDefault();
     e.dataTransfer.dropEffect = 'move';
-    return false;
   },
 
   /**
-   * Handle drag enter
+   * Handle drag enter - highlight the target
    */
   handleDragEnter(e) {
     const taskItem = e.target.closest('.task-item');
@@ -86,42 +73,37 @@ const DragDropManager = {
   },
 
   /**
-   * Handle drag leave
+   * Handle drag leave - clear highlight when leaving the item
    */
   handleDragLeave(e) {
     const taskItem = e.target.closest('.task-item');
     if (!taskItem) return;
+    if (taskItem.contains(e.relatedTarget)) return;
 
     taskItem.classList.remove('drag-over');
   },
 
   /**
-   * Handle drop
+   * Handle drop - reorder tasks by id
    */
   handleDrop(e) {
-    if (e.stopPropagation) {
-      e.stopPropagation();
-    }
+    e.preventDefault();
+    e.stopPropagation();
 
-    const dropTarget = e.target.closest('.task-item');
-    if (!dropTarget || dropTarget === this.draggedElement) return;
+    const taskItem = e.target.closest('.task-item');
+    if (!taskItem || taskItem === this.draggedElement || this.draggedId == null)
+      return;
 
-    const dropIndex = Array.from(dropTarget.parentNode.children).indexOf(
-      dropTarget
-    );
-
-    // Reorder tasks in the app
-    TaskApp.reorderTasks(this.draggedIndex, dropIndex);
-
-    return false;
+    const dropId = parseInt(taskItem.dataset.id, 10);
+    TaskApp.reorderTasks(this.draggedId, dropId);
   },
 
   /**
-   * Make all task items draggable
+   * Make all drag handles draggable after a render
    */
   makeTasksDraggable() {
-    document.querySelectorAll('.task-item').forEach(item => {
-      item.setAttribute('draggable', 'true');
+    document.querySelectorAll('.drag-handle').forEach(handle => {
+      handle.setAttribute('draggable', 'true');
     });
   },
 };

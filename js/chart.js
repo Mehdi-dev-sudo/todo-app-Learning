@@ -1,37 +1,82 @@
 /**
  * Chart Manager - Handles Chart.js visualization
+ * Creates the chart once and updates data in place for performance.
  */
 
 const ChartManager = {
   chartInstance: null,
 
   /**
-   * Initialize or update the chart
-   * @param {Object} stats - Statistics object
+   * Whether the Chart.js library is available
    */
-  updateChart(stats) {
-    const ctx = document.getElementById('taskChart');
-    if (!ctx) return;
+  isAvailable() {
+    return typeof window.Chart !== 'undefined';
+  },
 
-    // Destroy existing chart
-    if (this.chartInstance) {
-      this.chartInstance.destroy();
-    }
-
-    // Get theme colors
+  /**
+   * Resolve theme-dependent colors
+   */
+  themeColors() {
     const isDark =
       document.documentElement.getAttribute('data-theme') === 'dark';
-    const textColor = isDark ? '#f1f5f9' : '#0f172a';
-    const gridColor = isDark ? '#334155' : '#e2e8f0';
+    return {
+      isDark,
+      text: isDark ? '#f1f5f9' : '#0f172a',
+      grid: isDark ? '#334155' : '#e2e8f0',
+      tooltipBg: isDark ? '#1e293b' : '#ffffff',
+    };
+  },
 
-    // Create new chart
-    this.chartInstance = new Chart(ctx, {
+  /**
+   * Doughnut center text plugin
+   * Renders the completion percentage in the middle of the chart.
+   */
+  centerTextPlugin: {
+    id: 'centerText',
+    afterDraw(chart) {
+      const { ctx } = chart;
+      const data = chart.data.datasets[0].data;
+      const total = data.reduce((a, b) => a + b, 0);
+      const completed = data[1] || 0;
+      const text = total > 0 ? `${Math.round((completed / total) * 100)}%` : 'No tasks';
+
+      const meta = chart.getDatasetMeta(0);
+      const arc = meta.data[0];
+      const x = arc ? arc.x : chart.width / 2;
+      const y = arc ? arc.y : chart.height / 2;
+
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font =
+        '700 30px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto';
+      ctx.fillStyle = chart.centerTextColor || '#0f172a';
+      ctx.fillText(text, x, y);
+      ctx.restore();
+    },
+  },
+
+  /**
+   * Get (and lazily create) the chart instance
+   */
+  getChart() {
+    if (this.chartInstance) return this.chartInstance;
+
+    const canvas = document.getElementById('taskChart');
+    if (!canvas || !this.isAvailable()) return null;
+
+    const colors = this.themeColors();
+    const reduceMotion = window.matchMedia
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false;
+
+    const chart = new Chart(canvas, {
       type: 'doughnut',
       data: {
         labels: ['Active', 'Completed'],
         datasets: [
           {
-            data: [stats.active, stats.completed],
+            data: [0, 0],
             backgroundColor: [
               'rgba(245, 158, 11, 0.8)',
               'rgba(16, 185, 129, 0.8)',
@@ -43,12 +88,15 @@ const ChartManager = {
       },
       options: {
         responsive: true,
-        maintainAspectRatio: true,
+        maintainAspectRatio: false,
+        animation: reduceMotion
+          ? false
+          : { animateScale: true, animateRotate: true },
         plugins: {
           legend: {
             position: 'bottom',
             labels: {
-              color: textColor,
+              color: colors.text,
               font: {
                 size: 14,
                 family: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto',
@@ -59,7 +107,7 @@ const ChartManager = {
           title: {
             display: true,
             text: 'Task Distribution',
-            color: textColor,
+            color: colors.text,
             font: {
               size: 18,
               weight: 'bold',
@@ -67,15 +115,15 @@ const ChartManager = {
             padding: 20,
           },
           tooltip: {
-            backgroundColor: isDark ? '#1e293b' : '#ffffff',
-            titleColor: textColor,
-            bodyColor: textColor,
-            borderColor: gridColor,
+            backgroundColor: colors.tooltipBg,
+            titleColor: colors.text,
+            bodyColor: colors.text,
+            borderColor: colors.grid,
             borderWidth: 1,
             padding: 12,
             displayColors: true,
             callbacks: {
-              label: function (context) {
+              label(context) {
                 const label = context.label || '';
                 const value = context.parsed || 0;
                 const total = context.dataset.data.reduce((a, b) => a + b, 0);
@@ -86,21 +134,51 @@ const ChartManager = {
             },
           },
         },
-        animation: {
-          animateScale: true,
-          animateRotate: true,
-        },
       },
+      plugins: [this.centerTextPlugin],
     });
+
+    chart.centerTextColor = colors.text;
+    this.chartInstance = chart;
+    return chart;
   },
 
   /**
-   * Update chart on theme change
+   * Update chart data with current statistics
+   * @param {Object} stats - Statistics object
+   */
+  updateChart(stats) {
+    const chart = this.getChart();
+    if (!chart) return;
+
+    chart.data.datasets[0].data = [stats.active, stats.completed];
+    chart.update();
+  },
+
+  /**
+   * Refresh theme-dependent chart colors
+   */
+  applyTheme() {
+    const chart = this.chartInstance;
+    if (!chart) return;
+
+    const colors = this.themeColors();
+    chart.options.plugins.legend.labels.color = colors.text;
+    chart.options.plugins.title.color = colors.text;
+    chart.options.plugins.tooltip.backgroundColor = colors.tooltipBg;
+    chart.options.plugins.tooltip.titleColor = colors.text;
+    chart.options.plugins.tooltip.bodyColor = colors.text;
+    chart.options.plugins.tooltip.borderColor = colors.grid;
+    chart.centerTextColor = colors.text;
+    chart.update();
+  },
+
+  /**
+   * Re-apply theme colors and data (called on theme change)
    */
   refreshChart() {
-    if (this.chartInstance) {
-      const stats = TaskApp.getStatistics();
-      this.updateChart(stats);
-    }
+    if (!this.chartInstance) return;
+    this.applyTheme();
+    this.updateChart(TaskApp.getStatistics());
   },
 };
