@@ -43,6 +43,9 @@ build/
 # Node
 node_modules/
 
+# TypeScript build info
+*.tsbuildinfo
+
 # Temporary Files
 tmp/
 temp/

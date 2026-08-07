@@ -4,6 +4,7 @@ import type { Plugin } from 'chart.js';
 import type { TaskStats } from '@/types/task';
 import { useTheme } from '@/context/ThemeContext';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
+import styles from './ProgressChart.module.css';
 
 const ACTIVE_COLOR = 'rgba(245, 158, 11, 0.8)';
 const ACTIVE_BORDER = 'rgba(245, 158, 11, 1)';
@@ -14,6 +15,10 @@ const COMPLETED_BORDER = 'rgba(16, 185, 129, 1)';
  * Doughnut center-text plugin: renders the completion percentage
  * inside the chart instead of adding a noisy label.
  */
+type DoughnutChart = Chart<'doughnut', number[], string> & {
+  centerTextColor?: string;
+};
+
 const centerTextPlugin: Plugin<'doughnut'> = {
   id: 'centerText',
   afterDraw(chart) {
@@ -32,13 +37,11 @@ const centerTextPlugin: Plugin<'doughnut'> = {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.font = '700 30px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto';
-    ctx.fillStyle = chart.centerTextColor ?? '#0f172a';
+    ctx.fillStyle = (chart as DoughnutChart).centerTextColor ?? '#0f172a';
     ctx.fillText(text, x, y);
     ctx.restore();
   },
 };
-
-type DoughnutChart = Chart<'doughnut', number[], string>;
 
 function applyTheme(chart: DoughnutChart, theme: 'light' | 'dark') {
   const isDark = theme === 'dark';
@@ -46,12 +49,14 @@ function applyTheme(chart: DoughnutChart, theme: 'light' | 'dark') {
   const grid = isDark ? '#334155' : '#e2e8f0';
   const tooltipBackground = isDark ? '#1e293b' : '#ffffff';
 
-  chart.options.plugins.legend.labels.color = text;
-  chart.options.plugins.title.color = text;
-  chart.options.plugins.tooltip.backgroundColor = tooltipBackground;
-  chart.options.plugins.tooltip.titleColor = text;
-  chart.options.plugins.tooltip.bodyColor = text;
-  chart.options.plugins.tooltip.borderColor = grid;
+  const plugins = chart.options.plugins!;
+  plugins.legend!.labels!.color = text;
+  plugins.title!.color = text;
+  const tooltip = plugins.tooltip!;
+  tooltip.backgroundColor = tooltipBackground;
+  tooltip.titleColor = text;
+  tooltip.bodyColor = text;
+  tooltip.borderColor = grid;
   chart.centerTextColor = text;
   chart.update();
 }
@@ -73,7 +78,7 @@ export function ProgressChart({ stats }: ProgressChartProps) {
     const isDark = theme === 'dark';
     const text = isDark ? '#f1f5f9' : '#0f172a';
 
-    const chart = new Chart(canvas, {
+    const chart: DoughnutChart = new Chart(canvas, {
       type: 'doughnut',
       data: {
         labels: ['Active', 'Completed'],

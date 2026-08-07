@@ -47,10 +47,12 @@ export function TaskList({ tasks }: TaskListProps) {
 
   const handleSave = useCallback(
     (id: number, text: string) => {
-      updateTask(id, { text });
+      const task = tasks.find(item => item.id === id);
+      if (!task) return;
+      updateTask(id, { text, priority: task.priority });
       showToast('Task updated.');
     },
-    [updateTask, showToast]
+    [tasks, updateTask, showToast]
   );
 
   const handleDragOver = useCallback((id: number, position: DropPosition) => {
