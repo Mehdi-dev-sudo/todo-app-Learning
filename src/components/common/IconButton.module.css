@@ -1,0 +1,41 @@
+.button {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: background-color var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease),
+    transform var(--duration-fast) var(--ease);
+}
+
+.button:hover {
+  transform: translateY(-1px);
+}
+
+.edit:hover {
+  background: var(--primary-soft);
+  color: var(--priority-low);
+}
+
+.delete:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.save:hover {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.cancel:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
