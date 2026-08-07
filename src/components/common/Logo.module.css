@@ -1,0 +1,34 @@
+.logo {
+  font-size: var(--text-3xl);
+  font-weight: 800;
+  line-height: 1.1;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.icon {
+  font-size: 3.25rem;
+  line-height: 1;
+  background: inherit;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+@media (max-width: 768px) {
+  .logo {
+    font-size: var(--text-2xl);
+  }
+
+  .icon {
+    font-size: 2.5rem;
+  }
+}

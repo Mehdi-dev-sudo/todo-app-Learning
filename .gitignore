@@ -29,7 +29,7 @@ yarn-error.log*
 # Depen/
 jspm_packages/
 
-# Build Output (if you add build tools later)
+# Build Output
 dist/
 build/
 *.min.js
@@ -39,6 +39,12 @@ build/
 .env
 .env.local
 .env.*.local
+
+# Node
+node_modules/
+
+# TypeScript build info
+*.tsbuildinfo
 
 # Temporary Files
 tmp/

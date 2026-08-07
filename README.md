@@ -94,12 +94,17 @@ After getting help, I **spent 2 days** going through every line of code:
 ```bash
 todo-app-learning/
 ├── index.html
+├── manifest.json
+├── assets/
+│   └── icon.svg
 ├── css/
 │   ├── styles.css
 │   └── animations.css
 ├── js/
-│   ├── chart.js
 │   ├── storage.js
+│   ├── notify.js
+│   ├── modal.js
+│   ├── chart.js
 │   ├── dragdrop.js
 │   └── app.js
 └── README.md
@@ -151,11 +156,9 @@ Since this is a learning project:
 
 ## 🚧 Future Improvements (If I Revisit)
 
-- [ ] Add task editing functionality
-- [ ] Implement task categories/tags
+- [ ] Add task categories/tags
 - [ ] Add due dates and reminders
 - [ ] Export/import task data
-- [ ] Add dark mode toggle
 - [ ] Write unit tests
 
 ---
