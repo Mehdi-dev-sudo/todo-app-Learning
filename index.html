@@ -1,191 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Professional Task Management Dashboard with Analytics">
-    <meta name="theme-color" content="#6366f1">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="TaskMaster — a professional task management dashboard with analytics, drag & drop and theme switching."
+    />
+    <meta name="theme-color" content="#6366f1" />
 
-    <!-- PWA -->
-    <link rel="manifest" href="manifest.json">
-    <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
 
     <title>TaskMaster - Professional Task Management</title>
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/animations.css">
-
-    <!-- Chart.js (deferred to avoid render blocking) -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
-</head>
-<body>
+  </head>
+  <body>
     <a class="skip-link" href="#main">Skip to main content</a>
-
-    <!-- Theme Toggle -->
-    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false">
-        <span class="sun-icon" aria-hidden="true">☀️</span>
-        <span class="moon-icon" aria-hidden="true">🌙</span>
-    </button>
-
-    <div class="container">
-        <!-- Header -->
-        <header class="header">
-            <div class="header-content">
-                <h1 class="logo">
-                    <span class="logo-icon" aria-hidden="true">✓</span>
-                    TaskMaster
-                </h1>
-                <p class="tagline">Professional Task Management System</p>
-            </div>
-        </header>
-
-        <main id="main">
-            <!-- Statistics Dashboard -->
-            <section class="stats-section" aria-labelledby="stats-heading">
-                <h2 class="visually-hidden" id="stats-heading">Task statistics</h2>
-
-                <div class="stats-grid">
-                    <div class="stat-card stat-total">
-                        <div class="stat-icon" aria-hidden="true">📊</div>
-                        <div class="stat-info">
-                            <span class="stat-value" id="totalTasks">0</span>
-                            <span class="stat-label">Total Tasks</span>
-                        </div>
-                    </div>
-
-                    <div class="stat-card stat-active">
-                        <div class="stat-icon" aria-hidden="true">🔄</div>
-                        <div class="stat-info">
-                            <span class="stat-value" id="activeTasks">0</span>
-                            <span class="stat-label">Active</span>
-                        </div>
-                    </div>
-
-                    <div class="stat-card stat-completed">
-                        <div class="stat-icon" aria-hidden="true">✅</div>
-                        <div class="stat-info">
-                            <span class="stat-value" id="completedTasks">0</span>
-                            <span class="stat-label">Completed</span>
-                        </div>
-                    </div>
-
-                    <div class="stat-card stat-progress">
-                        <div class="stat-icon" aria-hidden="true">📈</div>
-                        <div class="stat-info">
-                            <span class="stat-value" id="progressPercent">0%</span>
-                            <span class="stat-label">Progress</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Chart -->
-                <div class="chart-container">
-                    <div class="chart-canvas">
-                        <canvas id="taskChart" role="img" aria-label="Chart showing active versus completed tasks"></canvas>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Task Input -->
-            <section class="task-input-section" aria-labelledby="add-task-heading">
-                <h2 class="visually-hidden" id="add-task-heading">Add a new task</h2>
-
-                <form id="taskForm" class="task-form">
-                    <div class="input-group">
-                        <label class="visually-hidden" for="taskInput">Task description</label>
-                        <input
-                            type="text"
-                            id="taskInput"
-                            class="task-input"
-                            placeholder="What needs to be done?"
-                            autocomplete="off"
-                            maxlength="280"
-                            required
-                        >
-                        <label class="visually-hidden" for="taskPriority">Priority</label>
-                        <select id="taskPriority" class="task-priority" aria-label="Task priority">
-                            <option value="low">Low Priority</option>
-                            <option value="medium" selected>Medium Priority</option>
-                            <option value="high">High Priority</option>
-                        </select>
-                        <button type="submit" class="btn-add">
-                            <span class="btn-icon" aria-hidden="true">+</span>
-                            <span>Add Task</span>
-                        </button>
-                    </div>
-                </form>
-
-                <!-- Search & Filters -->
-                <div class="controls">
-                    <div class="search-box">
-                        <label class="visually-hidden" for="searchInput">Search tasks</label>
-                        <input
-                            type="search"
-                            id="searchInput"
-                            class="search-input"
-                            placeholder="Search tasks..."
-                        >
-                    </div>
-
-                    <div class="filter-buttons" role="group" aria-label="Filter tasks">
-                        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">
-                            <span class="filter-label">All</span>
-                            <span class="filter-count" aria-hidden="true">0</span>
-                        </button>
-                        <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">
-                            <span class="filter-label">Active</span>
-                            <span class="filter-count" aria-hidden="true">0</span>
-                        </button>
-                        <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false">
-                            <span class="filter-label">Completed</span>
-                            <span class="filter-count" aria-hidden="true">0</span>
-                        </button>
-                    </div>
-
-                    <button type="button" class="btn-clear" id="clearCompleted">
-                        Clear Completed
-                    </button>
-                </div>
-            </section>
-
-            <!-- Tasks List -->
-            <section class="tasks-section" aria-labelledby="tasks-heading">
-                <h2 class="visually-hidden" id="tasks-heading">Task list</h2>
-
-                <div id="tasksList" class="tasks-list">
-                    <!-- Tasks will be injected here -->
-                </div>
-
-                <div id="emptyState" class="empty-state">
-                    <div class="empty-icon" aria-hidden="true">📝</div>
-                    <h3 id="emptyTitle">No tasks yet</h3>
-                    <p id="emptyMessage">Add your first task to get started</p>
-                </div>
-            </section>
-        </main>
-    </div>
-
-    <!-- Toast notifications -->
-    <div id="toastRegion" class="toast-region" aria-live="polite"></div>
-
-    <!-- Confirmation dialog -->
-    <div id="confirmModal" class="modal" hidden>
-        <div class="modal-overlay" data-modal-close></div>
-        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalMessage">
-            <h2 id="modalTitle">Are you sure?</h2>
-            <p id="modalMessage"></p>
-            <div class="modal-actions">
-                <button type="button" class="btn-modal btn-cancel" data-modal-close>Cancel</button>
-                <button type="button" class="btn-modal btn-confirm" id="confirmAction">Confirm</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Scripts -->
-    <script src="js/storage.js" defer></script>
-    <script src="js/notify.js" defer></script>
-    <script src="js/modal.js" defer></script>
-    <script src="js/chart.js" defer></script>
-    <script src="js/dragdrop.js" defer></script>
-    <script src="js/app.js" defer></script>
-</body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
