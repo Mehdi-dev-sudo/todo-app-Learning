@@ -6,11 +6,11 @@
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(24px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
@@ -18,87 +18,52 @@
 @keyframes slideInLeft {
   from {
     opacity: 0;
-    transform: translateX(-100px);
+    transform: translateX(-24px);
   }
   to {
     opacity: 1;
-    transform: translateX(0);
+    transform: none;
   }
 }
 
-/* Pulse */
-@keyframes pulse {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.05);
-  }
-}
-
-/* Shake */
-@keyframes shake {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  25% {
-    transform: translateX(-10px);
-  }
-  75% {
-    transform: translateX(10px);
-  }
-}
-
-/* Apply Animations */
+/* One-time entrance animations (run only at initial load) */
 .header {
-  animation: fadeInUp 0.6s ease-out;
+  animation: fadeInUp 0.5s var(--ease) both;
 }
 
 .stat-card {
-  animation: fadeInUp 0.6s ease-out;
-  animation-fill-mode: both;
+  animation: fadeInUp 0.5s var(--ease) both;
 }
 
 .stat-card:nth-child(1) {
-  animation-delay: 0.1s;
+  animation-delay: 0.08s;
 }
 .stat-card:nth-child(2) {
-  animation-delay: 0.2s;
+  animation-delay: 0.16s;
 }
 .stat-card:nth-child(3) {
-  animation-delay: 0.3s;
+  animation-delay: 0.24s;
 }
 .stat-card:nth-child(4) {
-  animation-delay: 0.4s;
+  animation-delay: 0.32s;
 }
 
-.task-item {
-  animation: slideInLeft 0.4s ease-out;
+.tasks-section {
+  animation: fadeInUp 0.5s var(--ease) both;
 }
 
-.task-input:invalid {
-  animation: shake 0.3s ease-in-out;
+/* Applied to a single, newly-added task (not on every re-render) */
+.task-item-enter {
+  animation: slideInLeft 0.35s var(--ease) both;
 }
 
-/* Loading Skeleton */
-@keyframes shimmer {
-  0% {
-    background-position: -1000px 0;
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
-  100% {
-    background-position: 1000px 0;
-  }
-}
-
-.skeleton {
-  background: linear-gradient(
-    90deg,
-    var(--bg-tertiary) 25%,
-    var(--bg-secondary) 50%,
-    var(--bg-tertiary) 75%
-  );
-  background-size: 1000px 100%;
-  animation: shimmer 2s infinite;
 }
