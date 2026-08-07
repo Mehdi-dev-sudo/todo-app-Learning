@@ -1,0 +1,9 @@
+.section {
+  margin-bottom: var(--space-8);
+}
+
+@media (max-width: 768px) {
+  .section {
+    margin-bottom: var(--space-6);
+  }
+}

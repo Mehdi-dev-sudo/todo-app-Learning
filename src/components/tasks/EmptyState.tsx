@@ -1,0 +1,41 @@
+import styles from './EmptyState.module.css';
+
+interface EmptyStateProps {
+  filter: 'all' | 'active' | 'completed';
+  hasTasks: boolean;
+  hasQuery: boolean;
+  onReset: () => void;
+}
+
+export function EmptyState({ filter, hasTasks, hasQuery, onReset }: EmptyStateProps) {
+  let heading = 'No tasks yet';
+  let message = 'Add your first task above to get started.';
+  let action: string | null = null;
+
+  if (hasTasks && hasQuery) {
+    heading = 'No matching tasks';
+    message = 'Try a different search term.';
+    action = 'Clear search';
+  } else if (filter === 'active') {
+    heading = 'All caught up!';
+    message = 'There are no active tasks. Add a new one or enjoy the break.';
+  } else if (filter === 'completed') {
+    heading = 'Nothing completed yet';
+    message = 'Tasks you complete will appear here.';
+  }
+
+  return (
+    <div className={styles.wrapper}>
+      <span className={styles.icon} aria-hidden="true">
+        📋
+      </span>
+      <h3 className={styles.heading}>{heading}</h3>
+      <p className={styles.message}>{message}</p>
+      {action && (
+        <button type="button" className={styles.reset} onClick={onReset}>
+          {action}
+        </button>
+      )}
+    </div>
+  );
+}
