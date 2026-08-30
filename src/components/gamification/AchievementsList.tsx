@@ -1,3 +1,4 @@
+import { Medal, Lock } from 'lucide-react';
 import styles from './AchievementsList.module.css';
 
 interface Achievement {
@@ -20,7 +21,7 @@ export function AchievementsList({ achievements }: AchievementsListProps) {
   return (
     <div className={styles.wrapper}>
       <h3 className={styles.heading}>
-        <span aria-hidden="true">🎖️</span> Achievements ({unlockedCount}/{achievements.length})
+        <Medal size={20} /> Achievements ({unlockedCount}/{achievements.length})
       </h3>
 
       <div className={styles.grid}>
@@ -31,7 +32,7 @@ export function AchievementsList({ achievements }: AchievementsListProps) {
             title={achievement.description}
           >
             <span className={styles.icon} aria-hidden="true">
-              {achievement.unlocked ? achievement.icon : '🔒'}
+              {achievement.unlocked ? achievement.icon : <Lock size={18} />}
             </span>
             <div className={styles.info}>
               <span className={styles.name}>{achievement.name}</span>

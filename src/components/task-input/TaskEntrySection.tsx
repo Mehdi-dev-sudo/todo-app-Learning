@@ -81,10 +81,10 @@ export function TaskEntrySection({
   );
 }
 
-const SORT_OPTIONS: ReadonlyArray<{ value: TaskSortBy; label: string; icon: string }> = [
-  { value: 'createdAt', label: 'Date Created', icon: '📅' },
-  { value: 'dueDate', label: 'Due Date', icon: '⏰' },
-  { value: 'priority', label: 'Priority', icon: '🎯' },
+const SORT_OPTIONS: ReadonlyArray<{ value: TaskSortBy; label: string }> = [
+  { value: 'createdAt', label: 'Date Created' },
+  { value: 'dueDate', label: 'Due Date' },
+  { value: 'priority', label: 'Priority' },
 ];
 
 function SortControl({
@@ -97,7 +97,7 @@ function SortControl({
   return (
     <div className={styles.sortControl}>
       <label className={styles.sortLabel} htmlFor="task-sort">
-        <span aria-hidden="true">📊</span> Sort:
+        Sort:
       </label>
       <select
         id="task-sort"
@@ -108,7 +108,7 @@ function SortControl({
       >
         {SORT_OPTIONS.map(option => (
           <option key={option.value} value={option.value}>
-            {option.icon} {option.label}
+            {option.label}
           </option>
         ))}
       </select>
@@ -116,14 +116,14 @@ function SortControl({
   );
 }
 
-const CATEGORY_FILTER_OPTIONS: ReadonlyArray<{ value: TaskCategory; label: string; icon: string }> = [
-  { value: 'none', label: 'All Categories', icon: '📋' },
-  { value: 'work', label: 'Work', icon: '💼' },
-  { value: 'personal', label: 'Personal', icon: '🏠' },
-  { value: 'health', label: 'Health', icon: '💪' },
-  { value: 'finance', label: 'Finance', icon: '💰' },
-  { value: 'learning', label: 'Learning', icon: '📚' },
-  { value: 'errands', label: 'Errands', icon: '🛒' },
+const CATEGORY_FILTER_OPTIONS: ReadonlyArray<{ value: TaskCategory; label: string }> = [
+  { value: 'none', label: 'All Categories' },
+  { value: 'work', label: 'Work' },
+  { value: 'personal', label: 'Personal' },
+  { value: 'health', label: 'Health' },
+  { value: 'finance', label: 'Finance' },
+  { value: 'learning', label: 'Learning' },
+  { value: 'errands', label: 'Errands' },
 ];
 
 function CategoryFilter({
@@ -136,7 +136,7 @@ function CategoryFilter({
   return (
     <div className={styles.sortControl}>
       <label className={styles.sortLabel} htmlFor="task-category-filter">
-        <span aria-hidden="true">🏷️</span> Category:
+        Category:
       </label>
       <select
         id="task-category-filter"
@@ -147,7 +147,7 @@ function CategoryFilter({
       >
         {CATEGORY_FILTER_OPTIONS.map(option => (
           <option key={option.value} value={option.value}>
-            {option.icon} {option.label}
+            {option.label}
           </option>
         ))}
       </select>

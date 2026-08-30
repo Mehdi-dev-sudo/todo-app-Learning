@@ -1,3 +1,4 @@
+import { Target, PartyPopper } from 'lucide-react';
 import styles from './DailyGoal.module.css';
 
 interface DailyGoalProps {
@@ -14,7 +15,9 @@ export function DailyGoal({ completed, target, bonusXp, achieved, onClaim }: Dai
   return (
     <div className={`${styles.card} ${achieved ? styles.achieved : ''}`}>
       <div className={styles.header}>
-        <span className={styles.icon} aria-hidden="true">🎯</span>
+        <div className={styles.iconWrap}>
+          <Target size={22} />
+        </div>
         <span className={styles.title}>Daily Goal</span>
       </div>
       <div className={styles.progress}>
@@ -25,7 +28,7 @@ export function DailyGoal({ completed, target, bonusXp, achieved, onClaim }: Dai
       </div>
       {achieved ? (
         <button type="button" className={styles.claimButton} onClick={onClaim}>
-          🎉 Claim +{bonusXp} XP!
+          <PartyPopper size={16} /> Claim +{bonusXp} XP!
         </button>
       ) : (
         <div className={styles.hint}>

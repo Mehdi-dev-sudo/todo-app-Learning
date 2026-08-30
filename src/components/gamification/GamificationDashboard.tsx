@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from 'react';
+import { Trophy } from 'lucide-react';
 import { gamificationApi, type GamificationProfile } from '@/api/client';
 import { XpBar } from './XpBar';
 import { StreakCard } from './StreakCard';
@@ -57,7 +58,7 @@ export function GamificationDashboard() {
       <section className={styles.dashboard}>
         <div className={styles.header}>
           <h2 className={styles.title}>
-            <span aria-hidden="true">🏆</span> Achievement Center
+            <Trophy size={22} /> Achievement Center
           </h2>
           <p className={styles.subtitle}>Complete tasks to earn XP and unlock achievements</p>
         </div>

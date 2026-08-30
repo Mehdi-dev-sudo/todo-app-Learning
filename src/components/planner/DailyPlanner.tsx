@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from 'react';
+import { Bot, Sparkles } from 'lucide-react';
 import { plannerApi, type PlannerTask } from '@/api/client';
 import { useTasksContext } from '@/context/TasksContext';
 import styles from './DailyPlanner.module.css';
@@ -50,13 +51,12 @@ export function DailyPlanner() {
 
   if (plan.length === 0) {
     return (
-      <section className={styles.planner}>
-        <div className={styles.header}>
-          <h2 className={styles.title}>
-            <span aria-hidden="true">🤖</span> AI Daily Planner
-          </h2>
-          <p className={styles.subtitle}>No tasks to plan. Add some tasks first!</p>
-        </div>
+      <section className={styles.planner}>        <div className={styles.header}>
+        <h2 className={styles.title}>
+          <Bot size={22} /> AI Daily Planner
+        </h2>
+        <p className={styles.subtitle}>No tasks to plan. Add some tasks first!</p>
+      </div>
       </section>
     );
   }
@@ -66,7 +66,7 @@ export function DailyPlanner() {
       <div className={styles.header}>
         <div className={styles.titleRow}>
           <h2 className={styles.title}>
-            <span aria-hidden="true">🤖</span> AI Daily Planner
+            <Bot size={22} /> AI Daily Planner
           </h2>
           <button
             type="button"

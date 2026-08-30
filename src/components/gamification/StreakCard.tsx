@@ -1,3 +1,4 @@
+import { Flame, Zap, Sparkles } from 'lucide-react';
 import styles from './StreakCard.module.css';
 
 interface StreakCardProps {
@@ -6,10 +7,12 @@ interface StreakCardProps {
 }
 
 export function StreakCard({ current, longest }: StreakCardProps) {
+  const Icon = current >= 7 ? Flame : current >= 3 ? Zap : Sparkles;
+
   return (
     <div className={styles.card}>
-      <div className={styles.fireIcon} aria-hidden="true">
-        {current >= 7 ? '🔥' : current >= 3 ? '⚡' : '✨'}
+      <div className={styles.iconWrap} aria-hidden="true">
+        <Icon size={28} />
       </div>
       <div className={styles.info}>
         <div className={styles.streakCount}>

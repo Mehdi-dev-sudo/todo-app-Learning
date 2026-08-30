@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
+import { Settings, Plus } from 'lucide-react';
 import { DEFAULT_PRIORITY, PRIORITY_OPTIONS } from '@/constants/priority';
 import { CATEGORY_OPTIONS } from '@/constants/category';
 import type { TaskCategory, TaskPriority } from '@/types/task';
@@ -53,19 +54,18 @@ export function TaskForm({ onAdd }: TaskFormProps) {
         />
 
         <button type="submit" className={styles.submit}>
-          <span aria-hidden="true">+</span> Add Task
+          <Plus size={18} /> Add Task
         </button>
       </div>
 
-      <div className={styles.optionsRow}>
-        <button
-          type="button"
-          className={styles.optionsToggle}
-          onClick={() => setShowOptions(!showOptions)}
-          aria-expanded={showOptions}
-        >
-          <span aria-hidden="true">⚙️</span> Options
-        </button>
+      <div className={styles.optionsRow}>          <button
+            type="button"
+            className={styles.optionsToggle}
+            onClick={() => setShowOptions(!showOptions)}
+            aria-expanded={showOptions}
+          >
+            <Settings size={14} /> Options
+          </button>
       </div>
 
       {showOptions && (

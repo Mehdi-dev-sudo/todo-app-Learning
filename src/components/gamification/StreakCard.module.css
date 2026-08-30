@@ -8,8 +8,15 @@
   border: 2px solid var(--border-color);
 }
 
-.fireIcon {
-  font-size: 2.5rem;
+.iconWrap {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--warning-soft);
+  color: var(--warning);
+  border-radius: var(--radius-lg);
   flex-shrink: 0;
 }
 
