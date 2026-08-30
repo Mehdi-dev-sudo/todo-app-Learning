@@ -1,17 +1,16 @@
+import { Check } from 'lucide-react';
 import styles from './Logo.module.css';
 
 /**
- * Brand logo - keeps the signature gradient checkmark mark.
+ * Brand logo with SVG checkmark.
  */
 export function Logo() {
   return (
     <h1 className={styles.logo}>
-      <span className={styles.icon} aria-hidden="true">
-        ✓
+      <span className={styles.iconWrap} aria-hidden="true">
+        <Check size={28} strokeWidth={3} className={styles.icon} />
       </span>
       TaskMaster
     </h1>
   );
 }
-
-// Only the default export matters; named export for testability.

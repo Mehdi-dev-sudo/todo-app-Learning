@@ -1,3 +1,4 @@
+import { Check, Github, Mail } from 'lucide-react';
 import styles from './Footer.module.css';
 
 export function Footer() {
@@ -7,7 +8,7 @@ export function Footer() {
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <div className={styles.brand}>
-          <span className={styles.logo}>✓ TaskMaster</span>
+          <span className={styles.logo}><Check size={16} /> TaskMaster</span>
           <span className={styles.desc}>Professional Task Management</span>
         </div>
         <div className={styles.links}>
@@ -17,10 +18,10 @@ export function Footer() {
             rel="noopener noreferrer"
             className={styles.link}
           >
-            GitHub
+            <Github size={14} /> GitHub
           </a>
           <a href="mailto:mehdi@code-watch.dev" className={styles.link}>
-            Contact
+            <Mail size={14} /> Contact
           </a>
         </div>
         <p className={styles.copyright}>

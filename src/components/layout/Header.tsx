@@ -1,3 +1,4 @@
+import { Undo2 } from 'lucide-react';
 import { Logo } from '@/components/common/Logo';
 import { useTasksContext } from '@/context/TasksContext';
 import { computeStats } from '@/utils/tasks';
@@ -22,7 +23,7 @@ export function Header() {
               onClick={undo}
               aria-label="Undo last action"
             >
-              <span aria-hidden="true">↩️</span>
+              <Undo2 size={16} />
               <span className={styles.undoLabel}>Undo</span>
             </button>
           )}
