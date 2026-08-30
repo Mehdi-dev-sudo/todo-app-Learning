@@ -8,13 +8,20 @@ import { StatsSection } from '@/components/stats/StatsSection';
 import { TaskEntrySection } from '@/components/task-input/TaskEntrySection';
 import { TaskListSection } from '@/components/tasks/TaskListSection';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
+import { GamificationDashboard } from '@/components/gamification/GamificationDashboard';
+import { DailyPlanner } from '@/components/planner/DailyPlanner';
+import { VoiceCommands } from '@/components/voice/VoiceCommands';
+import { CollaborationPanel } from '@/components/collaboration/CollaborationPanel';
 import styles from './App.module.css';
+
+type Tab = 'tasks' | 'planner' | 'achievements';
 
 export default function App() {
   const [filter, setFilter] = useState<TaskFilter>('all');
   const [query, setQuery] = useState('');
   const [sortBy, setSortBy] = useState<TaskSortBy>('createdAt');
   const [category, setCategory] = useState<TaskCategory>('none');
+  const [activeTab, setActiveTab] = useState<Tab>('tasks');
   const debouncedQuery = useDebouncedValue(query, 150);
   const { undo, canUndo } = useTasksContext();
 
@@ -37,15 +44,11 @@ export default function App() {
   // Global keyboard shortcuts
   useEffect(() => {
     const handler = (event: KeyboardEvent) => {
-      // Ctrl/Cmd+Z for undo
       if ((event.ctrlKey || event.metaKey) && event.key === 'z' && !event.shiftKey) {
         event.preventDefault();
-        if (canUndo) {
-          undo();
-        }
+        if (canUndo) undo();
       }
     };
-
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
   }, [canUndo, undo]);
@@ -55,25 +58,78 @@ export default function App() {
       <ThemeToggle />
       <Header />
       <main id="main" className={styles.main}>
-        <StatsSection />
-        <TaskEntrySection
-          filter={filter}
-          onFilterChange={handleFilterChange}
-          query={query}
-          onQueryChange={handleQueryChange}
-          sortBy={sortBy}
-          onSortChange={handleSortChange}
-          category={category}
-          onCategoryChange={handleCategoryChange}
-        />
-        <TaskListSection
-          filter={filter}
-          query={debouncedQuery}
-          onQueryChange={handleQueryChange}
-          sortBy={sortBy}
-          category={category}
-        />
+        <CollaborationPanel />
+
+        <nav className={styles.tabs} role="tablist" aria-label="Main navigation">
+          <button
+            type="button"
+            className={`${styles.tab} ${activeTab === 'tasks' ? styles.tabActive : ''}`}
+            onClick={() => setActiveTab('tasks')}
+            role="tab"
+            aria-selected={activeTab === 'tasks'}
+          >
+            📋 Tasks
+          </button>
+          <button
+            type="button"
+            className={`${styles.tab} ${activeTab === 'planner' ? styles.tabActive : ''}`}
+            onClick={() => setActiveTab('planner')}
+            role="tab"
+            aria-selected={activeTab === 'planner'}
+          >
+            🤖 AI Planner
+          </button>
+          <button
+            type="button"
+            className={`${styles.tab} ${activeTab === 'achievements' ? styles.tabActive : ''}`}
+            onClick={() => setActiveTab('achievements')}
+            role="tab"
+            aria-selected={activeTab === 'achievements'}
+          >
+            🏆 Achievements
+          </button>
+        </nav>
+
+        {activeTab === 'tasks' && (
+          <>
+            <StatsSection />
+            <TaskEntrySection
+              filter={filter}
+              onFilterChange={handleFilterChange}
+              query={query}
+              onQueryChange={handleQueryChange}
+              sortBy={sortBy}
+              onSortChange={handleSortChange}
+              category={category}
+              onCategoryChange={handleCategoryChange}
+            />
+            <TaskListSection
+              filter={filter}
+              query={debouncedQuery}
+              onQueryChange={handleQueryChange}
+              sortBy={sortBy}
+              category={category}
+            />
+          </>
+        )}
+
+        {activeTab === 'planner' && (
+          <>
+            <DailyPlanner />
+            <TaskListSection
+              filter="active"
+              query=""
+              onQueryChange={() => {}}
+              sortBy="createdAt"
+              category="none"
+            />
+          </>
+        )}
+
+        {activeTab === 'achievements' && <GamificationDashboard />}
       </main>
+
+      <VoiceCommands />
       <Footer />
     </div>
   );

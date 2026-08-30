@@ -1,10 +1,11 @@
 # ✨ TaskMaster — Professional Task Management Dashboard
 
-> A modern, feature-rich task management application built with React, TypeScript, and Vite. Designed for productivity with a polished UI, accessibility-first approach, and real-time analytics.
+> A modern, full-stack task management application with AI-powered planning, gamification, real-time collaboration, and voice commands. Built with React, TypeScript, Node.js, and SQLite.
 
 ![Project Status](https://img.shields.io/badge/status-active-brightgreen)
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-22-339933?logo=node.js&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-5.4-646CFF?logo=vite&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -12,7 +13,7 @@
 
 ## 🎯 Overview
 
-TaskMaster is a **full-featured task management dashboard** that goes far beyond a simple to-do list. It provides a professional-grade experience with drag & drop reordering, real-time statistics, dark/light themes, and comprehensive keyboard navigation — all running entirely in the browser with localStorage persistence.
+TaskMaster is a **full-stack task management dashboard** that goes far beyond a simple to-do list. It features an **AI-powered daily planner**, **gamification system** with XP and achievements, **voice commands**, **real-time collaboration**, and a **professional REST API backend** — all designed with a stunning 2027-ready UI.
 
 ---
 
@@ -22,22 +23,49 @@ TaskMaster is a **full-featured task management dashboard** that goes far beyond
 - **Create, edit, delete** tasks with inline editing
 - **Priority levels** — Low, Medium, High with color-coded badges
 - **Due dates** with overdue highlighting and smart date formatting
-- **Categories & tags** — organize tasks with custom tags
+- **Categories & tags** — Work, Personal, Health, Finance, Learning, Errands
 - **Drag & drop reordering** with keyboard alternatives (Alt+Arrow)
 - **Bulk operations** — clear all completed tasks at once
+
+### 🤖 AI Daily Planner
+- **Smart scoring algorithm** based on urgency, importance, and freshness
+- **Daily task suggestions** ranked by priority score
+- **Visual score breakdown** showing why each task is recommended
+- **Historical tracking** of past daily plans
+
+### 🏆 Gamification System
+- **XP & Leveling** — earn XP for completing tasks, level up with a curve system
+- **Streak tracking** — maintain daily streaks for bonus XP
+- **17 achievements** — unlock badges for milestones and accomplishments
+- **Daily goals** — complete 5 tasks daily for bonus XP
+- **Achievement toast notifications** — celebrate when you unlock something new
+
+### 🎤 Voice Commands
+- **Web Speech API** integration for hands-free task creation
+- Say "add [task name]" to create tasks by voice
+- Say "search [query]" to search tasks by voice
+- Visual listening indicator with pulse animation
+
+### 👥 Real-Time Collaboration
+- **WebSocket server** for live updates across clients
+- **Presence indicators** — see who's online
+- **Editing indicators** — know when someone is editing a task
+- **Avatar stack** showing active collaborators
+
+### 📊 Analytics Dashboard
+- **Real-time statistics** — Total, Active, Completed, Progress, Overdue, Due Today
+- **Doughnut chart** — visual task distribution powered by Chart.js
+- **Smart metrics** — auto-updating as tasks change
 
 ### 🔍 Search & Filtering
 - **Full-text search** with debounced input
 - **Filter tabs** — All, Active, Completed with live counts
 - **Sort by** priority, date created, or due date
-
-### 📊 Analytics Dashboard
-- **Real-time statistics** — Total, Active, Completed, Progress %
-- **Doughnut chart** — visual task distribution powered by Chart.js
-- **Smart metrics** — auto-updating as tasks change
+- **Category filtering** — filter by task category
 
 ### 🎨 Theming & Design
 - **Dark/Light mode** with system preference detection
+- **Gradient header** with progress ring indicator
 - **CSS custom properties** design token system
 - **Smooth transitions** with motion preference respect
 - **Responsive layout** — works beautifully on all screen sizes
@@ -50,9 +78,10 @@ TaskMaster is a **full-featured task management dashboard** that goes far beyond
 - **Reduced motion** preference honored
 
 ### 📦 Data Management
+- **REST API backend** with SQLite database
 - **Export/Import** — backup and restore your tasks as JSON
-- **localStorage persistence** — data survives page refreshes
-- **Undo support** — recover accidental deletions
+- **Undo support** — recover accidental deletions (Ctrl+Z)
+- **Cross-tab sync** via WebSocket
 
 ---
 
@@ -60,8 +89,9 @@ TaskMaster is a **full-featured task management dashboard** that goes far beyond
 
 | Layer | Technology |
 |-------|-----------|
-| **Framework** | React 18 with TypeScript |
-| **Build Tool** | Vite 5 with HMR |
+| **Frontend** | React 18 + TypeScript + Vite 5 |
+| **Backend** | Node.js + Express + WebSocket |
+| **Database** | SQLite (sql.js — pure JS/WASM) |
 | **Styling** | CSS Modules + CSS Custom Properties |
 | **Charts** | Chart.js 4 |
 | **Testing** | Vitest + Testing Library |
@@ -84,17 +114,22 @@ git clone https://github.com/Mehdi-dev-sudo/todo-app-learning.git
 # Navigate to the project
 cd todo-app-learning
 
-# Install dependencies
+# Install frontend dependencies
 npm install
 
-# Start development server
+# Install backend dependencies
+cd server && npm install && cd ..
+
+# Start the backend server (port 3001)
+cd server && npm run dev
+
+# In another terminal, start the frontend (port 5173)
 npm run dev
 ```
 
-The app will be available at `http://localhost:5173`.
-
 ### Available Scripts
 
+#### Frontend
 | Command | Description |
 |---------|-------------|
 | `npm run dev` | Start development server with HMR |
@@ -103,105 +138,78 @@ The app will be available at `http://localhost:5173`.
 | `npm run typecheck` | Run TypeScript type checking |
 | `npm run lint` | Run ESLint |
 | `npm run format` | Format code with Prettier |
-| `npm test` | Run test suite |
+| `npm test` | Run test suite (75 tests) |
 | `npm run test:watch` | Run tests in watch mode |
 | `npm run test:coverage` | Run tests with coverage report |
+
+#### Backend
+| Command | Description |
+|---------|-------------|
+| `cd server && npm run dev` | Start backend with hot reload |
+| `cd server && npm run build` | Build backend for production |
+| `cd server && npm run typecheck` | Type check backend |
 
 ---
 
 ## 📁 Project Structure
 
 ```
-src/
-├── app/
-│   ├── App.tsx              # Root application component
-│   ├── App.module.css       # Root layout styles
-│   └── AppProviders.tsx     # Context provider composition
-├── components/
-│   ├── common/              # Shared UI primitives
-│   │   ├── IconButton.tsx   # Accessible icon-only button
-│   │   ├── Logo.tsx         # Brand logo with gradient
-│   │   └── VisuallyHidden.tsx
-│   ├── controls/            # Search, filter, action buttons
-│   │   ├── SearchBar.tsx
-│   │   ├── FilterTabs.tsx
-│   │   ├── ClearCompletedButton.tsx
-│   │   └── DataActions.tsx  # Import/Export
-│   ├── feedback/
-│   │   └── ToastViewport.tsx # Toast notifications
-│   ├── layout/
-│   │   ├── Header.tsx       # App header with branding
-│   │   └── Footer.tsx       # Footer with credits
-│   ├── modal/
-│   │   └── ConfirmDialog.tsx # Confirmation dialogs
-│   ├── stats/
-│   │   ├── StatsSection.tsx # Statistics dashboard
-│   │   ├── StatsGrid.tsx    # Stat cards grid
-│   │   ├── StatCard.tsx     # Individual stat card
-│   │   └── ProgressChart.tsx # Chart.js doughnut chart
-│   ├── task-input/
-│   │   ├── TaskEntrySection.tsx # Combined input + controls
-│   │   └── TaskForm.tsx     # Task creation form
-│   ├── tasks/
-│   │   ├── TaskListSection.tsx # Filtered task list wrapper
-│   │   ├── TaskList.tsx     # Draggable task list
-│   │   ├── TaskItem.tsx     # Individual task card
-│   │   ├── TaskItemEdit.tsx # Inline task editor
-│   │   └── EmptyState.tsx   # Empty state illustrations
-│   └── theme/
-│       └── ThemeToggle.tsx  # Dark/Light mode toggle
-├── context/
-│   ├── TasksContext.tsx      # Task state management
-│   ├── ThemeContext.tsx      # Theme management
-│   ├── ToastContext.tsx      # Toast notification system
-│   └── ConfirmContext.tsx    # Confirmation dialog system
-├── hooks/
-│   ├── useTasks.ts          # Core task CRUD operations
-│   ├── useLocalStorage.ts   # Persistent state hook
-│   ├── useDebouncedValue.ts # Debounced input hook
-│   └── useReducedMotion.ts  # Motion preference hook
-├── types/
-│   └── task.ts              # TypeScript type definitions
-├── utils/
-│   ├── tasks.ts             # Task filtering & stats
-│   ├── array.ts             # Array utilities
-│   ├── cn.ts                # Classname helper
-│   ├── date.ts              # Date formatting
-│   ├── download.ts          # File download helper
-│   ├── import.ts            # JSON import validation
-│   └── id.ts                # Unique ID generator
-├── constants/
-│   ├── priority.ts          # Priority configuration
-│   └── filters.ts           # Filter configuration
-├── styles/
-│   ├── tokens.css           # Design tokens (colors, spacing, etc.)
-│   ├── base.css             # CSS reset & global styles
-│   └── animations.css       # Keyframe animations
-└── test/
-    └── setup.ts             # Test configuration
+├── src/                          # Frontend (React + TypeScript)
+│   ├── app/                      # Root components & providers
+│   ├── api/                      # API client & WebSocket client
+│   ├── components/
+│   │   ├── gamification/         # 🏆 XP, levels, achievements, streaks
+│   │   ├── planner/              # 🤖 AI daily planner
+│   │   ├── voice/                # 🎤 Voice commands
+│   │   ├── collaboration/        # 👥 Real-time collaboration panel
+│   │   ├── stats/                # 📊 Statistics & charts
+│   │   ├── tasks/                # 📋 Task list & items
+│   │   ├── task-input/           # Task creation form
+│   │   ├── controls/             # Search, filters, actions
+│   │   ├── layout/               # Header, Footer
+│   │   ├── common/               # Shared UI primitives
+│   │   ├── modal/                # Confirmation dialogs
+│   │   ├── feedback/             # Toast notifications
+│   │   └── theme/                # Dark/Light toggle
+│   ├── context/                  # React contexts (tasks, theme, toast, confirm)
+│   ├── hooks/                    # Custom hooks (tasks, localStorage, debounce)
+│   ├── types/                    # TypeScript type definitions
+│   ├── utils/                    # Utility functions
+│   ├── constants/                # Priority, filter, category configs
+│   ├── styles/                   # Design tokens, base styles, animations
+│   └── test/                     # Test setup
+├── server/                       # Backend (Node.js + Express)
+│   └── src/
+│       ├── index.ts              # Express server + WebSocket
+│       ├── database.ts           # SQLite schema & migrations
+│       ├── gamification.ts       # XP, levels, streaks, achievements engine
+│       └── planner.ts            # AI scoring algorithm
+└── README.md
 ```
 
 ---
 
-## 🧠 Architecture Highlights
+## 🧠 Architecture
 
-### Component Architecture
-- **Composition over inheritance** — small, focused components
-- **Context-based state** — no prop drilling, clean data flow
-- **Custom hooks** — reusable logic extracted into `use*` functions
-- **CSS Modules** — scoped styles with zero runtime overhead
+### Frontend
+- **Component-based architecture** with CSS Modules for scoped styling
+- **Context + Hooks** for state management (no external state library needed)
+- **API client layer** with full TypeScript types for backend communication
+- **WebSocket client** for real-time updates
 
-### State Management
-- **Single source of truth** — `useTasks` hook as central store
-- **Immutable updates** — all mutations return new arrays/objects
-- **localStorage sync** — automatic persistence on every change
-- **Memoization** — `useMemo` and `useCallback` for performance
+### Backend
+- **Express REST API** with async route handlers
+- **SQLite database** via sql.js (pure JavaScript — no native compilation needed)
+- **Gamification engine** with XP curves, streak tracking, and achievement system
+- **AI planner** with multi-factor scoring (urgency + importance + freshness + category)
+- **WebSocket server** for real-time collaboration and live updates
 
-### Design System
-- **CSS Custom Properties** — consistent design tokens
-- **Responsive breakpoints** — mobile-first approach
-- **Dark mode** — automatic system preference detection
-- **Motion design** — smooth transitions with reduced motion support
+### AI Scoring Algorithm
+The daily planner scores tasks on a 0-100 scale:
+- **Urgency (0-40 pts)**: Due date proximity, overdue detection
+- **Importance (0-35 pts)**: Priority level weighting
+- **Freshness (0-15 pts)**: Recently created tasks get a boost
+- **Category (0-10 pts)**: Categorized tasks score higher
 
 ---
 
@@ -209,6 +217,7 @@ src/
 
 | Shortcut | Action |
 |----------|--------|
+| `Ctrl+Z` | Undo last action |
 | `Alt + ↑` | Move task up |
 | `Alt + ↓` | Move task down |
 | `Enter` | Submit task / Save edit |
@@ -217,17 +226,18 @@ src/
 
 ---
 
-## 🔧 Future Improvements
+## 📊 Test Coverage
 
-- [ ] Backend API integration (Node.js + PostgreSQL)
-- [ ] User authentication and multi-user support
-- [ ] Task sharing and collaboration
-- [ ] Recurring tasks
-- [ ] File attachments
-- [ ] Calendar view
-- [ ] PWA support with offline sync
-- [ ] i18n / multi-language support
-- [ ] Notification reminders
+**75 tests** across 9 test files:
+- `tasks.test.ts` — Task filtering, sorting, stats, overdue detection
+- `date.test.ts` — Date formatting and relative dates
+- `array.test.ts` — Array manipulation utilities
+- `import.test.ts` — JSON import validation and normalization
+- `cn.test.ts` — Classname utility
+- `useDebouncedValue.test.ts` — Debounce hook
+- `useLocalStorage.test.ts` — Persistent state hook
+- `StatCard.test.tsx` — Statistics card component
+- `EmptyState.test.tsx` — Empty state component
 
 ---
 
@@ -249,8 +259,9 @@ This project is open source and available under the [MIT License](LICENCE).
 
 - Built as part of my self-taught developer journey
 - Inspired by modern task management tools
-- Thanks to the React, TypeScript, and Vite communities
+- Thanks to the React, TypeScript, Node.js, and Vite communities
 - Chart.js for beautiful data visualization
+- Web Speech API for voice command support
 
 ---
 
