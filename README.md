@@ -244,8 +244,8 @@ The daily planner scores tasks on a 0-100 scale:
 ## 📬 Connect
 
 - **GitHub:** [@Mehdi-dev-sudo](https://github.com/Mehdi-dev-sudo)
-- **Email:** mehdi@code-watch.dev
-- **Telegram:** [@Mehdi_ds_KH](https://t.me/Mehdi_ds_KH)
+- **Email:** mehdi.khorshidi9339@gmail.com
+- **Telegram:** [@Mehdi-dev-sudo](https://t.me/Mehdi_ds_KH)
 
 ---
 
