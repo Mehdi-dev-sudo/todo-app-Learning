@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import type { DragEvent, KeyboardEvent } from 'react';
+import { Pencil, Trash2, GripVertical, AlertTriangle } from 'lucide-react';
 import type { Task } from '@/types/task';
 import { cn } from '@/utils/cn';
 import { formatRelativeDate, formatDueDate } from '@/utils/date';
-import { PRIORITY_LABELS, PRIORITY_ICONS } from '@/constants/priority';
+import { PRIORITY_LABELS } from '@/constants/priority';
 import { CATEGORY_LABELS, CATEGORY_ICONS } from '@/constants/category';
 import { isOverdue, isDueToday } from '@/utils/tasks';
-import { IconButton } from '@/components/common/IconButton';
 import { TaskItemEdit } from './TaskItemEdit';
 import styles from './TaskItem.module.css';
 
@@ -105,7 +105,7 @@ export function TaskItem({
       onDrop={handleDrop}
       onDragEnd={onDragEnd}
     >
-      <span
+      <button
         className={styles.handle}
         draggable
         onDragStart={event => {
@@ -115,7 +115,10 @@ export function TaskItem({
         }}
         title="Drag to reorder (or focus task and use Alt+Arrow keys)"
         aria-hidden="true"
-      />
+        type="button"
+      >
+        <GripVertical size={16} />
+      </button>
 
       <label className={styles.checkbox}>
         <input
@@ -123,7 +126,7 @@ export function TaskItem({
           className={styles.checkboxInput}
           checked={task.completed}
           onChange={() => onToggle(task.id)}
-          aria-label={`Mark "${task.text}" as ${task.completed ? 'active' : 'completed'}`}
+          aria-label={`Mark \"${task.text}\" as ${task.completed ? 'active' : 'completed'}`}
         />
         <span className={styles.checkboxBox} aria-hidden="true" />
       </label>
@@ -132,11 +135,11 @@ export function TaskItem({
         <span className={styles.text}>{task.text}</span>
         <div className={styles.meta}>
           <span className={cn(styles.badge, styles[task.priority])}>
-            {PRIORITY_ICONS[task.priority]} {PRIORITY_LABELS[task.priority]}
+            {PRIORITY_LABELS[task.priority]}
           </span>
           {task.category !== 'none' && (
             <span className={styles.categoryBadge}>
-              {CATEGORY_ICONS[task.category]} {CATEGORY_LABELS[task.category]}
+              {CATEGORY_LABELS[task.category]}
             </span>
           )}
           {task.dueDate && (
@@ -147,7 +150,7 @@ export function TaskItem({
                 taskDueToday && styles.todayDate
               )}
             >
-              {taskOverdue && <span aria-hidden="true">⚠️</span>}
+              {taskOverdue && <AlertTriangle size={12} />}
               {formatDueDate(task.dueDate)}
             </span>
           )}
@@ -165,20 +168,22 @@ export function TaskItem({
       </div>
 
       <div className={styles.actions}>
-        <IconButton
-          variant="edit"
-          label={`Edit task "${task.text}"`}
+        <button
+          type="button"
+          className={`${styles.actionBtn} ${styles.editBtn}`}
           onClick={() => setEditing(true)}
+          aria-label={`Edit task \"${task.text}\"`}
         >
-          ✏️
-        </IconButton>
-        <IconButton
-          variant="delete"
-          label={`Delete task "${task.text}"`}
+          <Pencil size={15} />
+        </button>
+        <button
+          type="button"
+          className={`${styles.actionBtn} ${styles.deleteBtn}`}
           onClick={() => onDelete(task.id)}
+          aria-label={`Delete task \"${task.text}\"`}
         >
-          🗑️
-        </IconButton>
+          <Trash2 size={15} />
+        </button>
       </div>
     </div>
   );

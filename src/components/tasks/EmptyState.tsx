@@ -1,3 +1,4 @@
+import { FileText, Search, PartyPopper, Clock } from 'lucide-react';
 import styles from './EmptyState.module.css';
 
 interface EmptyStateProps {
@@ -8,31 +9,31 @@ interface EmptyStateProps {
 }
 
 export function EmptyState({ filter, hasTasks, hasQuery, onReset }: EmptyStateProps) {
-  let icon = '📋';
+  let Icon = FileText;
   let heading = 'No tasks yet';
   let message = 'Add your first task above to get started.';
   let action: string | null = null;
 
   if (hasTasks && hasQuery) {
-    icon = '🔍';
+    Icon = Search;
     heading = 'No matching tasks';
     message = 'Try a different search term or clear your filters.';
     action = 'Clear search';
   } else if (filter === 'active') {
-    icon = '🎉';
+    Icon = PartyPopper;
     heading = 'All caught up!';
     message = 'There are no active tasks. Add a new one or enjoy the break.';
   } else if (filter === 'completed') {
-    icon = '⏳';
+    Icon = Clock;
     heading = 'Nothing completed yet';
     message = 'Tasks you complete will appear here. Keep going!';
   }
 
   return (
     <div className={styles.wrapper}>
-      <span className={styles.icon} aria-hidden="true">
-        {icon}
-      </span>
+      <div className={styles.iconWrap} aria-hidden="true">
+        <Icon size={48} strokeWidth={1.5} />
+      </div>
       <h3 className={styles.heading}>{heading}</h3>
       <p className={styles.message}>{message}</p>
       {action && (

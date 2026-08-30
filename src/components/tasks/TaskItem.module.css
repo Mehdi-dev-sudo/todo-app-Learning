@@ -57,19 +57,23 @@
 
 .handle {
   flex-shrink: 0;
-  width: 20px;
+  width: 24px;
   height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: grab;
-  opacity: 0.5;
-  background-image: radial-gradient(circle, var(--text-secondary) 2px, transparent 2px);
-  background-size: 8px 8px;
-  background-position: center;
+  opacity: 0.3;
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
   border-radius: var(--radius-sm);
-  transition: opacity var(--duration-fast) var(--ease);
+  transition: opacity var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease);
 }
 
 .handle:hover {
   opacity: 1;
+  color: var(--primary);
 }
 
 .handle:active {
@@ -228,8 +232,39 @@
 
 .actions {
   display: flex;
-  gap: var(--space-2);
+  gap: var(--space-1);
   flex-shrink: 0;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease);
+}
+
+.item:hover .actions {
+  opacity: 1;
+}
+
+.actionBtn {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  color: var(--text-secondary);
+  background: transparent;
+  transition: background-color var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease);
+}
+
+.editBtn:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.deleteBtn:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
 }
 
 @media (max-width: 640px) {

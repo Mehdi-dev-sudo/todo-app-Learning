@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react';
 import type { FormEvent } from 'react';
+import { Save, X } from 'lucide-react';
 import type { Task, TaskCategory, TaskPriority } from '@/types/task';
 import { PRIORITY_OPTIONS } from '@/constants/priority';
 import { CATEGORY_OPTIONS } from '@/constants/category';
-import { IconButton } from '@/components/common/IconButton';
 import styles from './TaskItemEdit.module.css';
 
 interface TaskItemEditProps {
@@ -74,12 +74,12 @@ export function TaskItemEdit({ task, onSave, onCancel }: TaskItemEditProps) {
         </div>
       </div>
       <div className={styles.actions}>
-        <IconButton variant="save" label="Save changes" type="submit">
-          💾
-        </IconButton>
-        <IconButton variant="cancel" label="Cancel editing" onClick={onCancel}>
-          ✕
-        </IconButton>
+        <button type="submit" className={`${styles.actionBtn} ${styles.saveBtn}`} aria-label="Save changes">
+          <Save size={16} />
+        </button>
+        <button type="button" className={`${styles.actionBtn} ${styles.cancelBtn}`} aria-label="Cancel editing" onClick={onCancel}>
+          <X size={16} />
+        </button>
       </div>
     </form>
   );

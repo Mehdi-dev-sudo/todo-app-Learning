@@ -67,6 +67,39 @@
   margin-top: var(--space-2);
 }
 
+.actionBtn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease),
+    color var(--duration-fast) var(--ease);
+}
+
+.saveBtn {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.saveBtn:hover {
+  background: var(--success);
+  color: #fff;
+}
+
+.cancelBtn {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.cancelBtn:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
 @media (max-width: 640px) {
   .form {
     flex-wrap: wrap;

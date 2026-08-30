@@ -11,10 +11,16 @@
   animation: fadeIn 0.3s var(--ease);
 }
 
-.icon {
-  font-size: 4rem;
-  line-height: 1;
-  opacity: 0.8;
+.iconWrap {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-xl);
+  color: var(--text-secondary);
+  opacity: 0.6;
 }
 
 .heading {
