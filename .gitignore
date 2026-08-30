@@ -69,3 +69,4 @@ coverage/
 notes.md
 TODO.md
 SCRATCH.md
+server/taskmaster.db
