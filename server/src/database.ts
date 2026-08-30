@@ -1,4 +1,4 @@
-import initSqlJs, { type Database } from 'sql.js';
+import initSqlJs from 'sql.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -6,10 +6,10 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DB_PATH = path.join(__dirname, '..', 'taskmaster.db');
 
-let db: Database;
+let db: any;
 let initialized = false;
 
-export async function getDb(): Promise<Database> {
+export async function getDb(): Promise<any> {
   if (!initialized) {
     const SQL = await initSqlJs();
 
