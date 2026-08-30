@@ -1,21 +1,20 @@
 .card {
   background: var(--bg-secondary);
-  padding: var(--space-6);
-  border-radius: var(--radius-xl);
-  border: 2px solid var(--border-color);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
   display: flex;
   align-items: center;
-  gap: var(--space-5);
-  box-shadow: var(--shadow-md);
+  gap: var(--space-4);
+  box-shadow: var(--shadow-xs);
   transition: transform var(--duration-base) var(--ease),
     box-shadow var(--duration-base) var(--ease),
     border-color var(--duration-base) var(--ease);
 }
 
 .card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-xl);
-  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 .iconWrap {

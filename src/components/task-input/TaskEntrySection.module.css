@@ -2,8 +2,8 @@
   background: var(--bg-secondary);
   padding: var(--space-6);
   border-radius: var(--radius-xl);
-  border: 2px solid var(--border-color);
-  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
   margin-bottom: var(--space-6);
 }
 
