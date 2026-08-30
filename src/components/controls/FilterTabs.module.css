@@ -57,3 +57,21 @@
   background: rgba(255, 255, 255, 0.25);
   color: #fff;
 }
+
+@media (max-width: 640px) {
+  .group {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .tab {
+    flex: 1;
+    justify-content: center;
+    padding: var(--space-2);
+    font-size: var(--text-sm);
+  }
+
+  .count {
+    display: none;
+  }
+}

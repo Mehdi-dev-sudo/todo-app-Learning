@@ -53,3 +53,16 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+@media (max-width: 640px) {
+  .wrapper {
+    position: fixed;
+    bottom: var(--space-6);
+    left: var(--space-4);
+    z-index: 1000;
+  }
+
+  .feedback {
+    display: none;
+  }
+}

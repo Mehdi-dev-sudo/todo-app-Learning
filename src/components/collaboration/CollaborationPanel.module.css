@@ -89,3 +89,21 @@
   border-radius: var(--radius-md);
   font-weight: 500;
 }
+
+@media (max-width: 640px) {
+  .panel {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .collaborators {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .editingInfo {
+    width: 100%;
+    justify-content: center;
+  }
+}

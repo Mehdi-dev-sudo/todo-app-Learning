@@ -86,3 +86,9 @@
   color: var(--text-secondary);
   text-align: center;
 }
+
+@media (max-width: 640px) {
+  .card {
+    padding: var(--space-4);
+  }
+}
