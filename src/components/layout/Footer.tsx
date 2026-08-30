@@ -1,4 +1,4 @@
-import { Check, Github, Mail } from 'lucide-react';
+import { Check, ExternalLink, Mail } from 'lucide-react';
 import styles from './Footer.module.css';
 
 export function Footer() {
@@ -18,7 +18,7 @@ export function Footer() {
             rel="noopener noreferrer"
             className={styles.link}
           >
-            <Github size={14} /> GitHub
+            <ExternalLink size={14} /> GitHub
           </a>
           <a href="mailto:mehdi@code-watch.dev" className={styles.link}>
             <Mail size={14} /> Contact

@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from 'react';
-import { Bot, Sparkles } from 'lucide-react';
+import { Bot } from 'lucide-react';
 import { plannerApi, type PlannerTask } from '@/api/client';
 import { useTasksContext } from '@/context/TasksContext';
 import styles from './DailyPlanner.module.css';

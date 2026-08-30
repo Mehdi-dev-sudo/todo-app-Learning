@@ -5,7 +5,7 @@ import type { Task } from '@/types/task';
 import { cn } from '@/utils/cn';
 import { formatRelativeDate, formatDueDate } from '@/utils/date';
 import { PRIORITY_LABELS } from '@/constants/priority';
-import { CATEGORY_LABELS, CATEGORY_ICONS } from '@/constants/category';
+import { CATEGORY_LABELS } from '@/constants/category';
 import { isOverdue, isDueToday } from '@/utils/tasks';
 import { TaskItemEdit } from './TaskItemEdit';
 import styles from './TaskItem.module.css';
