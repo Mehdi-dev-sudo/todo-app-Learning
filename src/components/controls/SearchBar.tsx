@@ -8,6 +8,9 @@ interface SearchBarProps {
 export function SearchBar({ value, onChange }: SearchBarProps) {
   return (
     <div className={styles.box}>
+      <span className={styles.icon} aria-hidden="true">
+        🔍
+      </span>
       <label className="visually-hidden" htmlFor="search-input">
         Search tasks
       </label>
@@ -18,6 +21,7 @@ export function SearchBar({ value, onChange }: SearchBarProps) {
         value={value}
         onChange={event => onChange(event.target.value)}
         placeholder="Search tasks..."
+        aria-label="Search tasks"
       />
     </div>
   );

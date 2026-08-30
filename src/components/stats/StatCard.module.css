@@ -45,6 +45,10 @@
   background: var(--violet-soft);
 }
 
+.danger .icon {
+  background: var(--danger-soft);
+}
+
 .info {
   display: flex;
   flex-direction: column;

@@ -2,13 +2,14 @@ import type { ReactNode } from 'react';
 import { cn } from '@/utils/cn';
 import styles from './StatCard.module.css';
 
-type StatTone = 'primary' | 'warning' | 'success' | 'violet';
+type StatTone = 'primary' | 'warning' | 'success' | 'violet' | 'danger';
 
 const TONE_CLASS: Record<StatTone, string> = {
   primary: styles.primary,
   warning: styles.warning,
   success: styles.success,
   violet: styles.violet,
+  danger: styles.danger,
 };
 
 interface StatCardProps {

@@ -13,3 +13,5 @@ export function Logo() {
     </h1>
   );
 }
+
+// Only the default export matters; named export for testability.

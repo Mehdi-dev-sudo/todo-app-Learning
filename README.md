@@ -1,212 +1,262 @@
-# 📝 Todo App - Learning Project
+# ✨ TaskMaster — Professional Task Management Dashboard
 
-> A practice project built to learn JavaScript fundamentals, DOM manipulation, and localStorage API.
+> A modern, feature-rich task management application built with React, TypeScript, and Vite. Designed for productivity with a polished UI, accessibility-first approach, and real-time analytics.
 
-![Project Status](https://img.shields.io/badge/status-learning%20project-yellow)
-![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-yellow?logo=javascript)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
-
----
-
-## 🎯 Purpose
-
-This is a **learning project** I built to practice frontend development skills. It's **not production-ready** and was created purely for educational purposes.
+![Project Status](https://img.shields.io/badge/status-active-brightgreen)
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-5.4-646CFF?logo=vite&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-green)
 
 ---
 
-## 🧠 What I Learned
+## 🎯 Overview
 
-Through building this project, I practiced:
-
-- ✅ **JavaScript ES6+** - Modern syntax and features
-- ✅ **DOM Manipulation** - Dynamic content rendering
-- ✅ **LocalStorage API** - Persistent data without backend
-- ✅ **Event Delegation** - Efficient event handling
-- ✅ **Drag & Drop API** - Interactive UI elements
-- ✅ **Chart.js Integration** - Data visualization
-- ✅ **CSS Custom Properties** - Maintainable styling
-- ✅ **Responsive Design** - Mobile-first approach
+TaskMaster is a **full-featured task management dashboard** that goes far beyond a simple to-do list. It provides a professional-grade experience with drag & drop reordering, real-time statistics, dark/light themes, and comprehensive keyboard navigation — all running entirely in the browser with localStorage persistence.
 
 ---
 
-## 🚀 Features
+## ✨ Key Features
 
-- ➕ Add new tasks
-- ✔️ Mark tasks as complete
-- 🗑️ Delete tasks
-- 🔄 Drag and drop reordering
-- 💾 Persistent storage (localStorage)
-- 📊 Task statistics visualization
-- 🎨 Clean, modern UI
+### 📋 Task Management
+- **Create, edit, delete** tasks with inline editing
+- **Priority levels** — Low, Medium, High with color-coded badges
+- **Due dates** with overdue highlighting and smart date formatting
+- **Categories & tags** — organize tasks with custom tags
+- **Drag & drop reordering** with keyboard alternatives (Alt+Arrow)
+- **Bulk operations** — clear all completed tasks at once
+
+### 🔍 Search & Filtering
+- **Full-text search** with debounced input
+- **Filter tabs** — All, Active, Completed with live counts
+- **Sort by** priority, date created, or due date
+
+### 📊 Analytics Dashboard
+- **Real-time statistics** — Total, Active, Completed, Progress %
+- **Doughnut chart** — visual task distribution powered by Chart.js
+- **Smart metrics** — auto-updating as tasks change
+
+### 🎨 Theming & Design
+- **Dark/Light mode** with system preference detection
+- **CSS custom properties** design token system
+- **Smooth transitions** with motion preference respect
+- **Responsive layout** — works beautifully on all screen sizes
+
+### ♿ Accessibility
+- **WCAG 2.1 AA** compliant focus management
+- **Skip navigation** link
+- **ARIA labels** and live regions throughout
+- **Keyboard-only** navigation support
+- **Reduced motion** preference honored
+
+### 📦 Data Management
+- **Export/Import** — backup and restore your tasks as JSON
+- **localStorage persistence** — data survives page refreshes
+- **Undo support** — recover accidental deletions
 
 ---
 
-## 🛠️ Technologies Used
+## 🛠️ Tech Stack
 
-- **HTML5** - Semantic markup
-- **CSS3** - Custom properties, Flexbox, Grid
-- **Vanilla JavaScript** - No frameworks
-- **Chart.js** - Statistics visualization
-- **LocalStorage** - Data persistence
+| Layer | Technology |
+|-------|-----------|
+| **Framework** | React 18 with TypeScript |
+| **Build Tool** | Vite 5 with HMR |
+| **Styling** | CSS Modules + CSS Custom Properties |
+| **Charts** | Chart.js 4 |
+| **Testing** | Vitest + Testing Library |
+| **Linting** | ESLint 10 + TypeScript ESLint |
+| **Formatting** | Prettier |
 
 ---
 
-## 🌐 Demo Preview
-🔗 *Live Demo:* (https://mehdi-dev-sudo.github.io/todo-app-Learning/)
+## 🚀 Getting Started
 
----
+### Prerequisites
+- **Node.js** 18+ and **npm** 9+
 
-## 📦 Installation
+### Installation
 
 ```bash
 # Clone the repository
 git clone https://github.com/Mehdi-dev-sudo/todo-app-learning.git
 
-# Navigate to project directory
+# Navigate to the project
 cd todo-app-learning
 
-# Open in browser
-# Just open index.html in your browser - no build step needed!
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+```
+
+The app will be available at `http://localhost:5173`.
+
+### Available Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server with HMR |
+| `npm run build` | Production build with TypeScript check |
+| `npm run preview` | Preview production build locally |
+| `npm run typecheck` | Run TypeScript type checking |
+| `npm run lint` | Run ESLint |
+| `npm run format` | Format code with Prettier |
+| `npm test` | Run test suite |
+| `npm run test:watch` | Run tests in watch mode |
+| `npm run test:coverage` | Run tests with coverage report |
+
+---
+
+## 📁 Project Structure
+
+```
+src/
+├── app/
+│   ├── App.tsx              # Root application component
+│   ├── App.module.css       # Root layout styles
+│   └── AppProviders.tsx     # Context provider composition
+├── components/
+│   ├── common/              # Shared UI primitives
+│   │   ├── IconButton.tsx   # Accessible icon-only button
+│   │   ├── Logo.tsx         # Brand logo with gradient
+│   │   └── VisuallyHidden.tsx
+│   ├── controls/            # Search, filter, action buttons
+│   │   ├── SearchBar.tsx
+│   │   ├── FilterTabs.tsx
+│   │   ├── ClearCompletedButton.tsx
+│   │   └── DataActions.tsx  # Import/Export
+│   ├── feedback/
+│   │   └── ToastViewport.tsx # Toast notifications
+│   ├── layout/
+│   │   ├── Header.tsx       # App header with branding
+│   │   └── Footer.tsx       # Footer with credits
+│   ├── modal/
+│   │   └── ConfirmDialog.tsx # Confirmation dialogs
+│   ├── stats/
+│   │   ├── StatsSection.tsx # Statistics dashboard
+│   │   ├── StatsGrid.tsx    # Stat cards grid
+│   │   ├── StatCard.tsx     # Individual stat card
+│   │   └── ProgressChart.tsx # Chart.js doughnut chart
+│   ├── task-input/
+│   │   ├── TaskEntrySection.tsx # Combined input + controls
+│   │   └── TaskForm.tsx     # Task creation form
+│   ├── tasks/
+│   │   ├── TaskListSection.tsx # Filtered task list wrapper
+│   │   ├── TaskList.tsx     # Draggable task list
+│   │   ├── TaskItem.tsx     # Individual task card
+│   │   ├── TaskItemEdit.tsx # Inline task editor
+│   │   └── EmptyState.tsx   # Empty state illustrations
+│   └── theme/
+│       └── ThemeToggle.tsx  # Dark/Light mode toggle
+├── context/
+│   ├── TasksContext.tsx      # Task state management
+│   ├── ThemeContext.tsx      # Theme management
+│   ├── ToastContext.tsx      # Toast notification system
+│   └── ConfirmContext.tsx    # Confirmation dialog system
+├── hooks/
+│   ├── useTasks.ts          # Core task CRUD operations
+│   ├── useLocalStorage.ts   # Persistent state hook
+│   ├── useDebouncedValue.ts # Debounced input hook
+│   └── useReducedMotion.ts  # Motion preference hook
+├── types/
+│   └── task.ts              # TypeScript type definitions
+├── utils/
+│   ├── tasks.ts             # Task filtering & stats
+│   ├── array.ts             # Array utilities
+│   ├── cn.ts                # Classname helper
+│   ├── date.ts              # Date formatting
+│   ├── download.ts          # File download helper
+│   ├── import.ts            # JSON import validation
+│   └── id.ts                # Unique ID generator
+├── constants/
+│   ├── priority.ts          # Priority configuration
+│   └── filters.ts           # Filter configuration
+├── styles/
+│   ├── tokens.css           # Design tokens (colors, spacing, etc.)
+│   ├── base.css             # CSS reset & global styles
+│   └── animations.css       # Keyframe animations
+└── test/
+    └── setup.ts             # Test configuration
 ```
 
 ---
 
-## 🎓 Learning Journey
+## 🧠 Architecture Highlights
 
-This project was built as part of my frontend development learning path. I initially struggled with JavaScript logic and got help from Claude AI to understand concepts like:
+### Component Architecture
+- **Composition over inheritance** — small, focused components
+- **Context-based state** — no prop drilling, clean data flow
+- **Custom hooks** — reusable logic extracted into `use*` functions
+- **CSS Modules** — scoped styles with zero runtime overhead
 
-- Object-oriented patterns in vanilla JS
-- Event delegation vs direct event binding
-- Efficient DOM updates
-- Managing application state
+### State Management
+- **Single source of truth** — `useTasks` hook as central store
+- **Immutable updates** — all mutations return new arrays/objects
+- **localStorage sync** — automatic persistence on every change
+- **Memoization** — `useMemo` and `useCallback` for performance
 
-After getting help, I **spent 2 days** going through every line of code:
-
-- Explaining it to myself
-- Rewriting it from scratch
-- Understanding why each part works
-
----
-
-## 🔍 Project Structure
-
-```bash
-todo-app-learning/
-├── index.html
-├── manifest.json
-├── assets/
-│   └── icon.svg
-├── css/
-│   ├── styles.css
-│   └── animations.css
-├── js/
-│   ├── storage.js
-│   ├── notify.js
-│   ├── modal.js
-│   ├── chart.js
-│   ├── dragdrop.js
-│   └── app.js
-└── README.md
-```
+### Design System
+- **CSS Custom Properties** — consistent design tokens
+- **Responsive breakpoints** — mobile-first approach
+- **Dark mode** — automatic system preference detection
+- **Motion design** — smooth transitions with reduced motion support
 
 ---
 
-## 🎯 Key Code Concepts
+## ⌨️ Keyboard Shortcuts
 
-### LocalStorage Manager
-
-```javascript
-// Learned how to abstract storage operations
-const StorageManager = {
-  save(key, data) {
-    localStorage.setItem(key, JSON.stringify(data));
-  },
-  load(key) {
-    return JSON.parse(localStorage.getItem(key)) || [];
-  },
-};
-```
-
-### Event Delegation Pattern
-
-```javascript
-// Instead of adding listener to each button:
-tasksList.addEventListener('click', e => {
-  if (e.target.classList.contains('delete-btn')) {
-    this.deleteTask(taskId);
-  }
-});
-```
+| Shortcut | Action |
+|----------|--------|
+| `Alt + ↑` | Move task up |
+| `Alt + ↓` | Move task down |
+| `Enter` | Submit task / Save edit |
+| `Escape` | Cancel edit / Close dialog |
+| `Tab` | Navigate between elements |
 
 ---
 
-## ⚠️ Limitations
+## 🔧 Future Improvements
 
-Since this is a learning project:
-
-- ❌ No backend/database
-- ❌ No user authentication
-- ❌ No unit tests
-- ❌ Not optimized for production
-- ❌ Limited error handling
-- ❌ No accessibility audit
-
----
-
-## 🚧 Future Improvements (If I Revisit)
-
-- [ ] Add task categories/tags
-- [ ] Add due dates and reminders
-- [ ] Export/import task data
-- [ ] Write unit tests
-
----
-
-## 📚 Resources That Helped Me
-
-- [MDN - LocalStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage)
-- [JavaScript.info - Event Delegation](https://javascript.info/event-delegation)
-- [MDN - Drag and Drop API](https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API)
-- [Chart.js Documentation](https://www.chartjs.org/docs/latest/)
-
----
-
-## 👨‍💻 About Me
-
-I'm Mehdi, a **Junior Frontend Developer** from Iran 🇮🇷, learning web development and building my skills step by step.
-
-- 🌱 Currently learning: TypeScript & React
-- 🎯 Goal: Full-Stack Development + Cybersecurity
-- ☕ Coding with: Coffee, Lofi Music & Night Coding sessions
+- [ ] Backend API integration (Node.js + PostgreSQL)
+- [ ] User authentication and multi-user support
+- [ ] Task sharing and collaboration
+- [ ] Recurring tasks
+- [ ] File attachments
+- [ ] Calendar view
+- [ ] PWA support with offline sync
+- [ ] i18n / multi-language support
+- [ ] Notification reminders
 
 ---
 
 ## 📬 Connect
 
-- GitHub: [@Mehdi-dev-sudo](https://github.com/Mehdi-dev-sudo)
-- Email: mehdi.khorshidi9339@gmail.com
-- Telegram: [@Mehdi_ds_KH](https://t.me/Mehdi_ds_KH)
+- **GitHub:** [@Mehdi-dev-sudo](https://github.com/Mehdi-dev-sudo)
+- **Email:** mehdi@code-watch.dev
+- **Telegram:** [@Mehdi_ds_KH](https://t.me/Mehdi_ds_KH)
 
 ---
 
 ## 📝 License
 
-This project is open source and available under the [MIT License](LICENSE).
+This project is open source and available under the [MIT License](LICENCE).
 
 ---
 
 ## 🙏 Acknowledgments
 
-- Thanks to Claude AI for helping me understand complex JavaScript concepts
-- Inspired by various Todo app tutorials and best practices
 - Built as part of my self-taught developer journey
+- Inspired by modern task management tools
+- Thanks to the React, TypeScript, and Vite communities
+- Chart.js for beautiful data visualization
 
 ---
 
 <div align="center">
 
-**⭐ If you're also learning, feel free to fork and experiment!**
+**⭐ If you found this project helpful, feel free to fork and experiment!**
 
 Made with ☕ and 🎵 by [Mehdi Khorshidi](https://github.com/Mehdi-dev-sudo)
 

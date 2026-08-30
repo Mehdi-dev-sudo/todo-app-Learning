@@ -1,77 +1,120 @@
-import { useCallback } from 'react';
-import type { Task, TaskPriority } from '@/types/task';
+import { useCallback, useRef } from 'react';
+import type { Task, TaskCategory, TaskPriority } from '@/types/task';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
 import { moveItem } from '@/utils/array';
 import { createId } from '@/utils/id';
 
 const STORAGE_KEY = 'taskmaster_tasks';
+const UNDO_KEY = 'taskmaster_undo_stack';
+const MAX_UNDO = 50;
 
 export type DropPosition = 'before' | 'after';
 
 export interface UseTasksResult {
   tasks: Task[];
-  addTask: (text: string, priority: TaskPriority) => Task;
+  addTask: (
+    text: string,
+    priority: TaskPriority,
+    options?: { category?: TaskCategory; dueDate?: string | null; tags?: string[] }
+  ) => Task;
   toggleTask: (id: number) => void;
   deleteTask: (id: number) => void;
-  updateTask: (id: number, patch: Pick<Task, 'text' | 'priority'>) => void;
+  updateTask: (id: number, patch: Partial<Pick<Task, 'text' | 'priority' | 'category' | 'dueDate' | 'tags'>>) => void;
   clearCompleted: () => void;
   reorderTasks: (movedId: number, targetId: number, position: DropPosition) => void;
   moveTaskByDelta: (id: number, delta: -1 | 1) => void;
   importTasks: (tasks: Task[]) => void;
+  undo: () => boolean;
+  canUndo: boolean;
 }
 
 /**
- * Central task store with localStorage persistence.
+ * Central task store with localStorage persistence and undo support.
  * All mutations are derived from a single source of truth.
  */
 export function useTasks(): UseTasksResult {
   const [tasks, setTasks] = useLocalStorage<Task[]>(STORAGE_KEY, []);
+  const [undoStack, setUndoStack] = useLocalStorage<Task[][]>(UNDO_KEY, []);
+  const lastPushTime = useRef<number>(0);
+
+  const pushUndo = useCallback(
+    (currentTasks: Task[]) => {
+      const now = Date.now();
+      // Debounce rapid undo pushes (within 300ms)
+      if (now - lastPushTime.current < 300) return;
+      lastPushTime.current = now;
+
+      setUndoStack(prev => {
+        const next = [...prev, currentTasks];
+        return next.length > MAX_UNDO ? next.slice(-MAX_UNDO) : next;
+      });
+    },
+    [setUndoStack]
+  );
 
   const addTask = useCallback(
-    (text: string, priority: TaskPriority): Task => {
+    (
+      text: string,
+      priority: TaskPriority,
+      options?: { category?: TaskCategory; dueDate?: string | null; tags?: string[] }
+    ): Task => {
       const task: Task = {
         id: createId(),
         text,
         priority,
         completed: false,
         createdAt: new Date().toISOString(),
+        dueDate: options?.dueDate ?? null,
+        category: options?.category ?? 'none',
+        tags: options?.tags ?? [],
       };
-      setTasks(previous => [task, ...previous]);
+      setTasks(previous => {
+        pushUndo(previous);
+        return [task, ...previous];
+      });
       return task;
     },
-    [setTasks]
+    [setTasks, pushUndo]
   );
 
   const toggleTask = useCallback(
     (id: number) => {
-      setTasks(previous =>
-        previous.map(task =>
+      setTasks(previous => {
+        pushUndo(previous);
+        return previous.map(task =>
           task.id === id ? { ...task, completed: !task.completed } : task
-        )
-      );
+        );
+      });
     },
-    [setTasks]
+    [setTasks, pushUndo]
   );
 
   const deleteTask = useCallback(
     (id: number) => {
-      setTasks(previous => previous.filter(task => task.id !== id));
+      setTasks(previous => {
+        pushUndo(previous);
+        return previous.filter(task => task.id !== id);
+      });
     },
-    [setTasks]
+    [setTasks, pushUndo]
   );
 
   const updateTask = useCallback(
-    (id: number, patch: Pick<Task, 'text' | 'priority'>) => {
-      setTasks(previous =>
-        previous.map(task => (task.id === id ? { ...task, ...patch } : task))
-      );
+    (id: number, patch: Partial<Pick<Task, 'text' | 'priority' | 'category' | 'dueDate' | 'tags'>>) => {
+      setTasks(previous => {
+        pushUndo(previous);
+        return previous.map(task => (task.id === id ? { ...task, ...patch } : task));
+      });
     },
-    [setTasks]
+    [setTasks, pushUndo]
   );
 
   const clearCompleted = useCallback(() => {
-    setTasks(previous => previous.filter(task => !task.completed));
-  }, [setTasks]);
+    setTasks(previous => {
+      pushUndo(previous);
+      return previous.filter(task => !task.completed);
+    });
+  }, [setTasks, pushUndo]);
 
   const reorderTasks = useCallback(
     (movedId: number, targetId: number, position: DropPosition) => {
@@ -82,6 +125,8 @@ export function useTasks(): UseTasksResult {
           return previous;
         }
 
+        pushUndo(previous);
+
         // Index of the target after the moved item is removed.
         const adjustedTarget =
           targetIndex > fromIndex ? targetIndex - 1 : targetIndex;
@@ -90,7 +135,7 @@ export function useTasks(): UseTasksResult {
         return moveItem(previous, fromIndex, insertIndex);
       });
     },
-    [setTasks]
+    [setTasks, pushUndo]
   );
 
   const moveTaskByDelta = useCallback(
@@ -101,18 +146,30 @@ export function useTasks(): UseTasksResult {
         if (fromIndex === -1 || toIndex < 0 || toIndex >= previous.length) {
           return previous;
         }
+        pushUndo(previous);
         return moveItem(previous, fromIndex, toIndex);
       });
     },
-    [setTasks]
+    [setTasks, pushUndo]
   );
 
   const importTasks = useCallback(
     (imported: Task[]) => {
-      setTasks(imported);
+      setTasks(previous => {
+        pushUndo(previous);
+        return imported;
+      });
     },
-    [setTasks]
+    [setTasks, pushUndo]
   );
+
+  const undo = useCallback((): boolean => {
+    if (undoStack.length === 0) return false;
+    const previous = undoStack[undoStack.length - 1];
+    setUndoStack(prev => prev.slice(0, -1));
+    setTasks(() => previous);
+    return true;
+  }, [undoStack, setTasks, setUndoStack]);
 
   return {
     tasks,
@@ -124,5 +181,7 @@ export function useTasks(): UseTasksResult {
     reorderTasks,
     moveTaskByDelta,
     importTasks,
+    undo,
+    canUndo: undoStack.length > 0,
   };
 }

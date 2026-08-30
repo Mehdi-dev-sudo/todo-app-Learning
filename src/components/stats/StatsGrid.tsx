@@ -37,6 +37,20 @@ export function StatsGrid({ stats }: StatsGridProps) {
         tone="violet"
         testId="stat-progress"
       />
+      <StatCard
+        label="Overdue"
+        value={stats.overdue}
+        icon="⚠️"
+        tone="danger"
+        testId="stat-overdue"
+      />
+      <StatCard
+        label="Due Today"
+        value={stats.dueToday}
+        icon="⏰"
+        tone="warning"
+        testId="stat-due-today"
+      />
     </div>
   );
 }

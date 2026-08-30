@@ -2,8 +2,10 @@ import { useState } from 'react';
 import type { DragEvent, KeyboardEvent } from 'react';
 import type { Task } from '@/types/task';
 import { cn } from '@/utils/cn';
-import { formatRelativeDate } from '@/utils/date';
-import { PRIORITY_LABELS } from '@/constants/priority';
+import { formatRelativeDate, formatDueDate } from '@/utils/date';
+import { PRIORITY_LABELS, PRIORITY_ICONS } from '@/constants/priority';
+import { CATEGORY_LABELS, CATEGORY_ICONS } from '@/constants/category';
+import { isOverdue, isDueToday } from '@/utils/tasks';
 import { IconButton } from '@/components/common/IconButton';
 import { TaskItemEdit } from './TaskItemEdit';
 import styles from './TaskItem.module.css';
@@ -67,6 +69,9 @@ export function TaskItem({
     }
   };
 
+  const taskOverdue = isOverdue(task);
+  const taskDueToday = isDueToday(task);
+
   if (editing) {
     return (
       <TaskItemEdit
@@ -87,12 +92,14 @@ export function TaskItem({
         task.completed && styles.completed,
         isDragging && styles.dragging,
         dropPosition === 'before' && styles.dropBefore,
-        dropPosition === 'after' && styles.dropAfter
+        dropPosition === 'after' && styles.dropAfter,
+        taskOverdue && styles.overdue,
+        taskDueToday && !task.completed && styles.dueToday
       )}
       data-task-id={task.id}
       data-priority={task.priority}
       tabIndex={0}
-      aria-label={`Task: ${task.text}. ${PRIORITY_LABELS[task.priority]} priority.`}
+      aria-label={`Task: ${task.text}. ${PRIORITY_LABELS[task.priority]} priority. ${task.category !== 'none' ? `Category: ${CATEGORY_LABELS[task.category]}.` : ''} ${taskOverdue ? 'Overdue.' : ''}`}
       onKeyDown={handleKeyDown}
       onDragOver={handleDragOver}
       onDrop={handleDrop}
@@ -125,10 +132,36 @@ export function TaskItem({
         <span className={styles.text}>{task.text}</span>
         <div className={styles.meta}>
           <span className={cn(styles.badge, styles[task.priority])}>
-            {PRIORITY_LABELS[task.priority]}
+            {PRIORITY_ICONS[task.priority]} {PRIORITY_LABELS[task.priority]}
           </span>
+          {task.category !== 'none' && (
+            <span className={styles.categoryBadge}>
+              {CATEGORY_ICONS[task.category]} {CATEGORY_LABELS[task.category]}
+            </span>
+          )}
+          {task.dueDate && (
+            <span
+              className={cn(
+                styles.dueDate,
+                taskOverdue && styles.overdueDate,
+                taskDueToday && styles.todayDate
+              )}
+            >
+              {taskOverdue && <span aria-hidden="true">⚠️</span>}
+              {formatDueDate(task.dueDate)}
+            </span>
+          )}
           <span className={styles.date}>{formatRelativeDate(task.createdAt)}</span>
         </div>
+        {task.tags.length > 0 && (
+          <div className={styles.tags}>
+            {task.tags.map(tag => (
+              <span key={tag} className={styles.tag}>
+                #{tag}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className={styles.actions}>

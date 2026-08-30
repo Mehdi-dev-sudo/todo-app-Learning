@@ -14,11 +14,13 @@ export function StatsSection() {
 
   return (
     <section className={styles.section} aria-labelledby="stats-heading">
-      <h2 className="visually-hidden" id="stats-heading">
-        Task statistics
+      <h2 className={styles.sectionTitle} id="stats-heading">
+        <span aria-hidden="true">📊</span> Dashboard
       </h2>
       <StatsGrid stats={stats} />
-      <ProgressChart stats={stats} />
+      <div className={styles.chartRow}>
+        <ProgressChart stats={stats} />
+      </div>
     </section>
   );
 }

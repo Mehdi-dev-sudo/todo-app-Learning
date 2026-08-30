@@ -1,9 +1,9 @@
 .button {
   position: fixed;
-  top: var(--space-6);
+  bottom: var(--space-6);
   right: var(--space-6);
-  width: 60px;
-  height: 60px;
+  width: 52px;
+  height: 52px;
   border-radius: var(--radius-full);
   background: var(--bg-secondary);
   border: 2px solid var(--border-color);
@@ -11,7 +11,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: var(--text-xl);
   box-shadow: var(--shadow-lg);
   transition: transform var(--duration-base) var(--ease),
     box-shadow var(--duration-base) var(--ease),
@@ -21,28 +20,28 @@
 }
 
 .button:hover {
-  transform: scale(1.08) rotate(12deg);
+  transform: scale(1.1) rotate(15deg);
   box-shadow: var(--shadow-xl);
 }
 
-.moon {
-  display: none;
+.button:active {
+  transform: scale(0.95);
 }
 
-[data-theme='dark'] .sun {
-  display: none;
-}
-
-[data-theme='dark'] .moon {
-  display: block;
+.icon {
+  font-size: 1.5rem;
+  line-height: 1;
 }
 
 @media (max-width: 768px) {
   .button {
-    top: var(--space-4);
+    bottom: var(--space-4);
     right: var(--space-4);
-    width: 50px;
-    height: 50px;
+    width: 46px;
+    height: 46px;
+  }
+
+  .icon {
     font-size: 1.25rem;
   }
 }

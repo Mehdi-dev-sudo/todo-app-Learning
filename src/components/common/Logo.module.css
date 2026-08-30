@@ -2,11 +2,7 @@
   font-size: var(--text-3xl);
   font-weight: 800;
   line-height: 1.1;
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+  color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -16,11 +12,7 @@
 .icon {
   font-size: 3.25rem;
   line-height: 1;
-  background: inherit;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+  color: #fff;
 }
 
 @media (max-width: 768px) {
