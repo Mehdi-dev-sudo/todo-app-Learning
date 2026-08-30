@@ -1,3 +1,4 @@
+import { Search } from 'lucide-react';
 import styles from './SearchBar.module.css';
 
 interface SearchBarProps {
@@ -8,9 +9,7 @@ interface SearchBarProps {
 export function SearchBar({ value, onChange }: SearchBarProps) {
   return (
     <div className={styles.box}>
-      <span className={styles.icon} aria-hidden="true">
-        🔍
-      </span>
+      <Search size={16} className={styles.icon} aria-hidden="true" />
       <label className="visually-hidden" htmlFor="search-input">
         Search tasks
       </label>

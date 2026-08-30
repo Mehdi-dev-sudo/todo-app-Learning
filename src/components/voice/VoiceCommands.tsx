@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Mic } from 'lucide-react';
 import { useTasksContext } from '@/context/TasksContext';
 import { useToast } from '@/context/ToastContext';
 import styles from './VoiceCommands.module.css';
@@ -90,9 +91,7 @@ export function VoiceCommands() {
         aria-label={state === 'listening' ? 'Stop listening' : 'Start voice command'}
         title="Voice commands: 'add [task name]', 'search [query]'"
       >
-        <span className={styles.micIcon} aria-hidden="true">
-          {state === 'listening' ? '🔴' : '🎤'}
-        </span>
+        <Mic size={20} />
         {state === 'listening' && <span className={styles.pulse} />}
       </button>
       {lastCommand && (

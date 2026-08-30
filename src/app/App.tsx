@@ -8,6 +8,7 @@ import { StatsSection } from '@/components/stats/StatsSection';
 import { TaskEntrySection } from '@/components/task-input/TaskEntrySection';
 import { TaskListSection } from '@/components/tasks/TaskListSection';
 import { ThemeToggle } from '@/components/theme/ThemeToggle';
+import { ClipboardList, Bot, Trophy } from 'lucide-react';
 import { GamificationDashboard } from '@/components/gamification/GamificationDashboard';
 import { DailyPlanner } from '@/components/planner/DailyPlanner';
 import { VoiceCommands } from '@/components/voice/VoiceCommands';
@@ -68,7 +69,7 @@ export default function App() {
             role="tab"
             aria-selected={activeTab === 'tasks'}
           >
-            📋 Tasks
+            <ClipboardList size={18} /> Tasks
           </button>
           <button
             type="button"
@@ -77,7 +78,7 @@ export default function App() {
             role="tab"
             aria-selected={activeTab === 'planner'}
           >
-            🤖 AI Planner
+            <Bot size={18} /> AI Planner
           </button>
           <button
             type="button"
@@ -86,7 +87,7 @@ export default function App() {
             role="tab"
             aria-selected={activeTab === 'achievements'}
           >
-            🏆 Achievements
+            <Trophy size={18} /> Achievements
           </button>
         </nav>
 

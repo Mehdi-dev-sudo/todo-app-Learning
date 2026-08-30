@@ -15,23 +15,21 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: transform var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease);
+  color: var(--text-secondary);
+  transition: transform var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease), color var(--duration-fast) var(--ease);
 }
 
 .button:hover {
   transform: scale(1.08);
   box-shadow: var(--shadow-md);
   border-color: var(--primary);
+  color: var(--primary);
 }
 
 .listening {
   border-color: var(--danger);
+  color: var(--danger);
   box-shadow: 0 0 0 4px var(--danger-soft);
-}
-
-.micIcon {
-  font-size: 1.5rem;
-  line-height: 1;
 }
 
 .pulse {

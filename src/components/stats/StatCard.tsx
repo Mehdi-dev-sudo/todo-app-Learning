@@ -23,7 +23,7 @@ interface StatCardProps {
 export function StatCard({ label, value, icon, tone, testId }: StatCardProps) {
   return (
     <div className={cn(styles.card, TONE_CLASS[tone])}>
-      <div className={styles.icon} aria-hidden="true">
+      <div className={styles.iconWrap} aria-hidden="true">
         {icon}
       </div>
       <div className={styles.info}>

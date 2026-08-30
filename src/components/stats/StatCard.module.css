@@ -18,35 +18,41 @@
   border-color: var(--primary);
 }
 
-.icon {
-  font-size: 2.5rem;
-  width: 70px;
-  height: 70px;
-  display: grid;
-  place-items: center;
+.iconWrap {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border-radius: var(--radius-lg);
   background: var(--bg-tertiary);
   flex-shrink: 0;
+  color: var(--text-secondary);
 }
 
-.primary .icon {
+.primary .iconWrap {
   background: var(--primary-soft);
+  color: var(--primary);
 }
 
-.warning .icon {
+.warning .iconWrap {
   background: var(--warning-soft);
+  color: var(--warning);
 }
 
-.success .icon {
+.success .iconWrap {
   background: var(--success-soft);
+  color: var(--success);
 }
 
-.violet .icon {
+.violet .iconWrap {
   background: var(--violet-soft);
+  color: var(--violet);
 }
 
-.danger .icon {
+.danger .iconWrap {
   background: var(--danger-soft);
+  color: var(--danger);
 }
 
 .info {
