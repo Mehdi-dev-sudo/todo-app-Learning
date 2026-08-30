@@ -69,5 +69,5 @@ export function parseTasksJson(text: string): Task[] {
     throw new Error('Imported file is not a task list.');
   }
 
-  return data.filter(isTask).map(item => normalizeTask(item as Record<string, unknown>));
+  return data.filter(isTask).map(item => normalizeTask(item as unknown as Record<string, unknown>));
 }
