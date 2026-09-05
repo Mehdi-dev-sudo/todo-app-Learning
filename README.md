@@ -245,7 +245,7 @@ The daily planner scores tasks on a 0-100 scale:
 
 - **GitHub:** [@Mehdi-dev-sudo](https://github.com/Mehdi-dev-sudo)
 - **Email:** mehdi.khorshidi9339@gmail.com
-- **Telegram:** [@Mehdi-dev-sudo](https://t.me/Mehdi_ds_KH)
+- **Telegram:** [@Mehdi_dev_sudo](https://t.me/Mehdi_dev_sudo)
 
 ---
 
